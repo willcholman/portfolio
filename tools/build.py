@@ -25,9 +25,9 @@ BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.
 # DRAFT marks copy that is waiting on real details from Will.
 PROJECTS = [
     dict(
-        slug="sports-marketing", img="sports-posters", title="Sports Marketing", kind="Upper Deck · UFC concepts",
+        slug="sports-marketing", img=None, title="Sports Marketing", kind="Upper Deck",
         role="Sports marketing", org="Upper Deck",
-        lede="Upper Deck, and self-initiated UFC posters.",
+        lede="Sports marketing at Upper Deck.",
         did=[],
         blocks=[dict(
             label="Now", name="Upper Deck",
@@ -39,12 +39,8 @@ PROJECTS = [
                 "Images, video or links you are allowed to show publicly",
             ],
         )],
-        gallery_label="Concept work", gallery_name="UFC fight posters",
-        gallery_text="Self-initiated. Not affiliated with the UFC.",
-        lead=["ufc-van-vs-taira-concept", "ufc-300-concept", "ufc-320-concept", "ufc-mexico-concept", "ufc-313-concept", "ufc-329-concept"],
-        peek="ufc-van-vs-taira-concept",
-        logos=[("text", "Upper Deck")],
-        old=["sports-posters"],
+        lead=[], peek=None,
+        logos=[],
     ),
     dict(
         slug="usc-esports", img="usc-esports", title="USC Esports", kind="Social media management",
@@ -95,6 +91,16 @@ PROJECTS = [
         logos=[],
     ),
     dict(
+        slug="event-posters", img="sports-posters", title="Event Posters", kind="UFC · Self-initiated",
+        role="Design", org="Self-initiated",
+        lede="Fight posters. Self-initiated, not affiliated with the UFC.",
+        did=[],
+        lead=["ufc-van-vs-taira-concept", "ufc-300-concept", "ufc-320-concept", "ufc-mexico-concept", "ufc-313-concept", "ufc-329-concept"],
+        peek="ufc-van-vs-taira-concept",
+        logos=[],
+        old=["sports-posters"],
+    ),
+    dict(
         slug="tour-posters", img="tour-posters", title="Tour Posters", kind="Music",
         role="Design", org="Freelance and self-initiated",
         lede="Posters built around each artist’s world.",
@@ -105,28 +111,9 @@ PROJECTS = [
     ),
 ]
 
-CAREER = [
-    ("Now", "Upper Deck", "Sports marketing", "DRAFT: one line on what you do there."),
-    ("2026", "The Design Group", "Marketing intern", "Social content for agency clients in wealth management, real estate and maritime."),
-    ("2024–26", "Gamecock Esports", "Social Media Manager", "Ran social for USC’s esports program through an NECC championship season, steering content with analytics."),
-    ("2019–", "Freelance", "Designer and marketer", "100+ merchandise designs. Tour collections for Republic Records artists. Retail work for Zumiez."),
-    ("—", "Own clothing line", "Founder", "Product, content, storefront and fulfilment, run solo."),
-]
-TOTALS = [("Impressions", "1M+"), ("Merch designs", "100+"), ("Tour collections", "10+"), ("Revenue, own line", "$8K"), ("Continents shipped to", "5")]
-
-HOME_LOGOS = [
-    ("text", "Upper Deck"),
-    ("img", "usc-esports/logos/gamecock-esports.webp", "Gamecock Esports"),
-    ("img", "merch-designs/logos/republic-records.webp", "Republic Records"),
-    ("img", "social-media/logos/tdg.webp", "The Design Group"),
-    ("img", "merch-designs/logos/zumiez.webp", "Zumiez"),
-    ("img", "merch-designs/logos/atl.webp", "Atlantic Records"),
-    ("img", "usc-esports/logos/usc.webp", "University of South Carolina"),
-    ("img", "merch-designs/logos/city-morgue.webp", "City Morgue"),
-]
-
-
 def gallery(p):
+    if not p["img"]:
+        return []
     d = os.path.join(IMG, p["img"])
     names = sorted({f[:-8] for f in os.listdir(d) if f.endswith("-lg.webp")})
     lead = [n for n in p["lead"] if n in names]
@@ -199,7 +186,7 @@ def chrome(pre):
     </div>
   </div>
   <div class="menu__foot">
-    <ul><li><a class="lab" href="mailto:{EMAIL}">{EMAIL}</a></li>{social}</ul>
+    <ul><li><a class="lab" href="mailto:{EMAIL}" data-copy="{EMAIL}">{EMAIL}</a></li>{social}</ul>
     <time class="clock lab num" data-clock></time>
   </div>
 </nav>
@@ -210,8 +197,6 @@ def foot(pre):
     return f'''
 <footer class="foot wrap lab">
   <p>&copy;&#65038; 2026 Will Holman</p>
-  <time class="num" data-clock></time>
-  <a href="#main">Back to top</a>
 </footer>
 <script src="{pre}assets/js/site.js" defer></script>
 </body>
@@ -223,43 +208,24 @@ def build_home():
     pre = ""
     rows = []
     for p in PROJECTS:
-        g = gallery(p)
-        src = f'assets/img/{p["img"]}/{p["peek"]}-sm.webp'
-        rows.append(f'''      <a class="index__row" href="projects/{p["slug"]}" data-peek-src="{src}">
+        if p["peek"]:
+            src = f'assets/img/{p["img"]}/{p["peek"]}-sm.webp'
+            peek = f' data-peek-src="{src}"'
+            thumb = f'<img class="index__thumb" src="{src}" alt="" loading="lazy" decoding="async" width="64" height="64">'
+        else:
+            peek = ""
+            thumb = '<span class="index__thumb index__thumb--blank" aria-hidden="true"></span>'
+        rows.append(f'''      <a class="index__row" href="projects/{p["slug"]}"{peek}>
         <span class="index__title disp">{e(p["title"])}</span>
         <span class="index__meta lab lab--mute">{e(p["kind"])}</span>
-        <img class="index__thumb" src="{src}" alt="" loading="lazy" decoding="async" width="64" height="64">
+        {thumb}
       </a>''')
-    career = "\n".join(
-        f'''      <div class="line__row" role="row">
-        <span class="line__season lab num" role="cell">{e(s)}</span>
-        <span class="line__team" role="cell">{e(t)}</span>
-        <span class="line__pos" role="cell">{e(pos)}</span>
-      </div>''' for s, t, pos, n in CAREER)
-    totals = "".join(f'<div><dt class="lab">{e(k)}</dt><dd class="disp num">{e(v)}</dd></div>' for k, v in TOTALS)
     social = "".join(f'<li><a class="lab link" href="{u}" target="_blank" rel="noopener">{n} {ARROW}</a></li>' for n, u in SOCIAL)
     body = f'''{chrome(pre)}
 <main id="main">
 
   <section class="hero wrap">
-    <p class="hero__kick lab"><span>Will Holman</span><span class="lab--mute">Marketing</span></p>
-    <h1 class="hero__title">
-      <span class="rise"><span>Marketing in sports,</span></span>
-      <span class="rise"><span>music and <b>esports.</b></span></span>
-    </h1>
-    <div class="hero__row">
-      <p class="hero__lede">Currently at Upper Deck.</p>
-      {slot(HOME_LOGOS, pre)}
-    </div>
-  </section>
-
-  <section class="sec wrap" aria-labelledby="career-h">
-    <div class="sec__head"><h2 class="lab" id="career-h">Career line</h2></div>
-    <div role="table" aria-labelledby="career-h">
-      <div class="line__row line__row--cols lab" role="row"><span role="columnheader">Season</span><span role="columnheader">Team</span><span role="columnheader">Position</span></div>
-{career}
-    </div>
-    <dl class="totals">{totals}</dl>
+    <h1 class="hero__title"><span class="rise"><span>Marketing in sports.</span></span></h1>
   </section>
 
   <section class="sec wrap" id="work" aria-labelledby="work-h">
@@ -274,8 +240,8 @@ def build_home():
     <div class="about">
       <img class="about__img" src="assets/img/about/portrait.webp" alt="Portrait of Will Holman" width="1200" height="900" loading="lazy" decoding="async">
       <div class="about__text">
-        <p>Marketer and designer. Advertising, University of South Carolina, 2026. I like turning loose ideas into work that feels clean and true to the brand.</p>
-        <p>Off the clock: hiking, running, jiu-jitsu.</p>
+        <p>I’m Will Holman, a 23-year-old marketer who studied advertising and marketing at the University of South Carolina. I love visual storytelling and working with others to turn loose ideas into work that feels clean, intentional and true to the brand.</p>
+        <p>Outside of work I’m an avid hiker, runner and mixed martial arts fan, which is where a lot of my sports work comes from.</p>
       </div>
     </div>
   </section>
@@ -283,10 +249,9 @@ def build_home():
   <section class="sec wrap" id="contact" aria-labelledby="contact-h">
     <div class="sec__head"><h2 class="lab" id="contact-h">Contact</h2></div>
     <div class="contact">
-      <a class="contact__mail disp" href="mailto:{EMAIL}">Let’s talk</a>
+      <a class="contact__mail disp" href="mailto:{EMAIL}" data-copy="{EMAIL}" data-copied="Copied">Let’s talk</a>
       <div class="contact__row">
-        <ul><li><a class="lab link" href="mailto:{EMAIL}">{EMAIL}</a></li>{social}</ul>
-        <button class="lab pill" type="button" data-copy="{EMAIL}">Copy email address</button>
+        <ul><li><a class="lab link" href="mailto:{EMAIL}" data-copy="{EMAIL}">{EMAIL}</a></li>{social}</ul>
       </div>
     </div>
   </section>
@@ -294,7 +259,7 @@ def build_home():
 
 <div class="peek" data-peek aria-hidden="true"><img alt=""></div>
 {foot(pre)}'''
-    write("index.html", head("Home", "Will Holman. Marketer in sports, music and esports.", pre) + body)
+    write("index.html", head("Home", "Will Holman. Marketing in sports.", pre) + body)
 
 
 def build_project(i, p):
@@ -315,11 +280,13 @@ def build_project(i, p):
       <div class="block__head"><h2 class="lab">{e(b["label"])}</h2></div>
       <h3 class="block__name disp">{e(b["name"])}</h3>{text}{draft}
     </section>'''
-    if p.get("gallery_name"):
-        ghead = f'''<div class="block__head"><h2 class="lab">{e(p["gallery_label"])}</h2><p class="lab lab--mute num">{len(g)} pieces</p></div>
-      <h3 class="block__name disp">{e(p["gallery_name"])}</h3><p class="block__text">{e(p["gallery_text"])}</p>'''
-    else:
-        ghead = f'<div class="block__head"><h2 class="lab">Selected work</h2><p class="lab lab--mute num">{len(g)} pieces</p></div>'
+    gal = f'''
+    <section class="block">
+      <div class="gal{" gal--cut" if p.get("cut") else ""}">
+{figs}
+      </div>
+    </section>
+''' if g else ""
     body = f'''{chrome(pre)}
 <main id="main">
   <article class="proj wrap">
@@ -339,13 +306,7 @@ def build_project(i, p):
       </div>
     </div>
 {blocks}
-    <section class="block">
-      {ghead}
-      <div class="gal{" gal--cut" if p.get("cut") else ""}">
-{figs}
-      </div>
-    </section>
-
+{gal}
     <a class="next" href="{nxt["slug"]}">
       <span class="lab lab--mute">Next</span>
       <span class="next__title disp">{e(nxt["title"])}</span>

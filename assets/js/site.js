@@ -93,15 +93,18 @@
     });
   }
 
-  /* ---- Copy email ---- */
+  /* ---- Email links copy the address instead of opening mail ---- */
   all("[data-copy]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var text = b.getAttribute("data-copy"), label = b.textContent;
-      var done = function () {
-        b.textContent = "Copied"; b.classList.add("is-done");
-        setTimeout(function () { b.textContent = label; b.classList.remove("is-done"); }, 1500);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+    var label = b.textContent, t;
+    b.addEventListener("click", function (e) {
+      if (!(navigator.clipboard && navigator.clipboard.writeText)) return; // falls back to mailto
+      e.preventDefault();
+      navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+        b.textContent = b.getAttribute("data-copied") || "Copied to clipboard";
+        b.classList.add("is-done");
+        clearTimeout(t);
+        t = setTimeout(function () { b.textContent = label; b.classList.remove("is-done"); }, 1600);
+      }, function () { location.href = b.href; });
     });
   });
 })();
