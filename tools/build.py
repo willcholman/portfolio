@@ -225,7 +225,11 @@ def build_home():
 <main id="main">
 
   <section class="hero wrap">
-    <h1 class="hero__title"><span class="rise"><span>Marketing in sports.</span></span></h1>
+    <div class="intro">
+      <h1>Hi! I’m Will. I work in sports marketing at <a href="https://www.upperdeck.com/" target="_blank" rel="noopener">Upper Deck</a>.</h1>
+      <p>I graduated from the University of South Carolina in 2026 with a degree in advertising and marketing. While there, I ran social media for <a href="projects/usc-esports">Gamecock Esports</a> through an NECC championship season and interned at <a href="projects/social-media">The Design Group</a>, making social content for agency clients.</p>
+      <p>Before that, I designed <a href="projects/merch-designs">merch</a> for Republic Records artists and Zumiez, and grew my own clothing line to over a million impressions and orders on five continents. In general, I’m into anything where sports, music and culture meet.</p>
+    </div>
   </section>
 
   <section class="sec wrap" id="work" aria-labelledby="work-h">

@@ -156,6 +156,12 @@ main { padding-top: var(--head); }
    The lines rise once on load: 0.55s, no overlay, nothing to wait for. */
 .hero { padding-top: clamp(40px, 11vh, 130px); padding-bottom: clamp(36px, 7vh, 80px); }
 
+.intro { max-width: 34em; font-size: clamp(1.2rem, 2.1vw, 1.75rem); line-height: 1.32; letter-spacing: -0.022em; animation: fade 0.5s both; }
+.intro h1 { font: inherit; letter-spacing: inherit; }
+.intro p { margin-top: 0.9em; }
+.intro a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; text-decoration-color: rgba(11, 11, 12, 0.35); transition: text-decoration-color 0.2s; }
+.intro a:hover, .intro a:focus-visible { text-decoration-color: currentColor; }
+
 .hero__title {
   font-weight: 400;
   font-size: clamp(2.6rem, 7.6vw, 7.6rem);
