@@ -27,7 +27,7 @@ PROJECTS = [
     dict(
         slug="sports-marketing", img="sports-posters", title="Sports Marketing", kind="Upper Deck · UFC concepts",
         role="Sports marketing", org="Upper Deck",
-        lede="Sports marketing at Upper Deck, and a run of self-initiated fight-week posters for the UFC.",
+        lede="Upper Deck, and self-initiated UFC posters.",
         did=[],
         blocks=[dict(
             label="Now", name="Upper Deck",
@@ -40,7 +40,7 @@ PROJECTS = [
             ],
         )],
         gallery_label="Concept work", gallery_name="UFC fight posters",
-        gallery_text="Self-initiated posters for UFC cards. Not commissioned by or affiliated with the UFC.",
+        gallery_text="Self-initiated. Not affiliated with the UFC.",
         lead=["ufc-van-vs-taira-concept", "ufc-300-concept", "ufc-320-concept", "ufc-mexico-concept", "ufc-313-concept", "ufc-329-concept"],
         peek="ufc-van-vs-taira-concept",
         logos=[("text", "Upper Deck")],
@@ -49,7 +49,7 @@ PROJECTS = [
     dict(
         slug="usc-esports", img="usc-esports", title="USC Esports", kind="Social media management",
         role="Social Media Manager", org="Gamecock Esports, University of South Carolina",
-        lede="Social for the University of South Carolina’s esports program, from season openers to an NECC championship.",
+        lede="Social for USC’s esports program, through an NECC title.",
         did=[
             "Planned and produced gameday, playoff and results content across Counter-Strike 2, Rocket League, Rainbow Six, Smash Bros. and PUBG.",
             "Used performance analytics to refine what got posted, lifting viewership and engagement.",
@@ -62,7 +62,7 @@ PROJECTS = [
     dict(
         slug="social-media", img="social-media", title="Social Media", kind="The Design Group · Agency",
         role="Marketing intern", org="The Design Group",
-        lede="Social content for agency clients in wealth management, real estate, maritime and more, made during my internship at The Design Group.",
+        lede="Agency social for clients at The Design Group.",
         did=[
             "Wrote and designed posts for client accounts, each to its own brand voice.",
             "Worked across static, carousel and motion formats.",
@@ -74,7 +74,7 @@ PROJECTS = [
     dict(
         slug="merch-designs", img="merch-designs", title="Merch", kind="Music · Retail · Own label", cut=True,
         role="Designer, founder", org="Freelance",
-        lede="More than 100 merchandise designs for touring artists and retailers, plus a clothing line of my own.",
+        lede="100+ designs for artists, retailers and my own label.",
         did=[
             "Created, pitched and delivered 10+ merchandise collections for Republic Records artists to sell on tour.",
             "Worked directly with three signed artists to carry their vision into product.",
@@ -88,7 +88,7 @@ PROJECTS = [
     dict(
         slug="promotional-material", img="promotional-material", title="Campaigns", kind="Print · Out-of-home · Direct mail",
         role="Design, campaign development", org="Agency and coursework",
-        lede="Print, out-of-home and direct mail for clients across insurance, healthcare, automotive and nonprofit.",
+        lede="Print, out-of-home and direct mail.",
         did=[],
         lead=["honda-3", "honda-1", "honda-2", "engage", "unausa", "carver-insurance-1"],
         peek="honda-3",
@@ -97,7 +97,7 @@ PROJECTS = [
     dict(
         slug="tour-posters", img="tour-posters", title="Tour Posters", kind="Music",
         role="Design", org="Freelance and self-initiated",
-        lede="Tour and show posters built around each artist’s visual world.",
+        lede="Posters built around each artist’s world.",
         did=[],
         lead=["yeat-tour", "zillakami-tour", "opium-tour", "takanaka-tour", "joji-tour", "samurai-tour"],
         peek="takanaka-tour",
@@ -163,8 +163,7 @@ def head(title, desc, pre, preload_img=None):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="{pre}assets/favicon.svg">
-<link rel="preload" as="font" type="font/woff2" href="{pre}assets/fonts/archivo.woff2" crossorigin>{extra}
+<link rel="icon" type="image/svg+xml" href="{pre}assets/favicon.svg">{extra}
 <link rel="stylesheet" href="{pre}assets/css/site.css">
 <script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
 </head>
@@ -228,7 +227,7 @@ def build_home():
         src = f'assets/img/{p["img"]}/{p["peek"]}-sm.webp'
         rows.append(f'''      <a class="index__row" href="projects/{p["slug"]}" data-peek-src="{src}">
         <span class="index__title disp">{e(p["title"])}</span>
-        <span class="index__meta lab"><span>{e(p["kind"])}</span><span class="lab--mute num">{len(g)} pieces</span></span>
+        <span class="index__meta lab lab--mute">{e(p["kind"])}</span>
         <img class="index__thumb" src="{src}" alt="" loading="lazy" decoding="async" width="64" height="64">
       </a>''')
     career = "\n".join(
@@ -236,7 +235,6 @@ def build_home():
         <span class="line__season lab num" role="cell">{e(s)}</span>
         <span class="line__team" role="cell">{e(t)}</span>
         <span class="line__pos" role="cell">{e(pos)}</span>
-        <span class="line__note" role="cell">{("<mark>" + e(n[7:]) + "</mark>") if n.startswith("DRAFT: ") else e(n)}</span>
       </div>''' for s, t, pos, n in CAREER)
     totals = "".join(f'<div><dt class="lab">{e(k)}</dt><dd class="disp num">{e(v)}</dd></div>' for k, v in TOTALS)
     social = "".join(f'<li><a class="lab link" href="{u}" target="_blank" rel="noopener">{n} {ARROW}</a></li>' for n, u in SOCIAL)
@@ -244,52 +242,46 @@ def build_home():
 <main id="main">
 
   <section class="hero wrap">
-    <p class="hero__kick lab"><span>Marketing</span><span class="lab--mute">Sports · Music · Esports</span></p>
+    <p class="hero__kick lab"><span>Will Holman</span><span class="lab--mute">Marketing</span></p>
     <h1 class="hero__title">
-      <span class="rise"><span>Marketer in sports,</span></span>
-      <span class="rise"><span>music and esports.</span></span>
-      <span class="rise"><span><b>I plan it, then I make it.</b></span></span>
+      <span class="rise"><span>Marketing in sports,</span></span>
+      <span class="rise"><span>music and <b>esports.</b></span></span>
     </h1>
     <div class="hero__row">
-      <p class="hero__lede">I’m Will Holman. I work in sports marketing at Upper Deck, and before that ran social for USC’s esports program and built merchandise for touring artists. I’m the marketer who can also open the file and finish the work.</p>
+      <p class="hero__lede">Currently at Upper Deck.</p>
       {slot(HOME_LOGOS, pre)}
     </div>
   </section>
 
   <section class="sec wrap" aria-labelledby="career-h">
-    <div class="sec__head"><h2 class="lab" id="career-h">Career line</h2><p class="lab lab--mute">Season · Team · Position</p></div>
+    <div class="sec__head"><h2 class="lab" id="career-h">Career line</h2></div>
     <div role="table" aria-labelledby="career-h">
-      <div class="line__row line__row--cols lab" role="row"><span role="columnheader">Season</span><span role="columnheader">Team</span><span role="columnheader">Position</span><span role="columnheader">The line</span></div>
+      <div class="line__row line__row--cols lab" role="row"><span role="columnheader">Season</span><span role="columnheader">Team</span><span role="columnheader">Position</span></div>
 {career}
     </div>
     <dl class="totals">{totals}</dl>
   </section>
 
   <section class="sec wrap" id="work" aria-labelledby="work-h">
-    <div class="sec__head"><h2 class="lab" id="work-h">Work</h2><p class="lab lab--mute num">{len(PROJECTS)} collections</p></div>
+    <div class="sec__head"><h2 class="lab" id="work-h">Work</h2></div>
     <div class="index">
 {chr(10).join(rows)}
     </div>
   </section>
 
   <section class="sec wrap" id="about" aria-labelledby="about-h">
-    <div class="sec__head"><h2 class="lab" id="about-h">About</h2><p class="lab lab--mute">Will Holman</p></div>
+    <div class="sec__head"><h2 class="lab" id="about-h">About</h2></div>
     <div class="about">
       <img class="about__img" src="assets/img/about/portrait.webp" alt="Portrait of Will Holman" width="1200" height="900" loading="lazy" decoding="async">
       <div class="about__text">
-        <p>I’m a marketer with an advertising degree from the University of South Carolina and a designer’s hands. I like visual storytelling, and working with other people to turn loose ideas into work that feels clean, intentional and true to the brand.</p>
-        <p>Away from work I hike, run and follow mixed martial arts closely, which is where the sports work started.</p>
-        <dl class="facts">
-          <div><dt class="lab">Education</dt><dd>University of South Carolina, Bachelor of Advertising, 2026. GPA 4.0. Minors in Marketing and Business Administration.<br>Technical College of the Lowcountry, Associate in Arts, 2024.</dd></div>
-          <div><dt class="lab">Toolkit</dt><dd>Google Analytics and social insights. Adobe Photoshop, Illustrator and Premiere Pro. Shopify and Big Cartel. Excel, Word, PowerPoint. IBM AI certified.</dd></div>
-          <div><dt class="lab">Off the clock</dt><dd>Hiking, running, jiu-jitsu, fight nights.</dd></div>
-        </dl>
+        <p>Marketer and designer. Advertising, University of South Carolina, 2026. I like turning loose ideas into work that feels clean and true to the brand.</p>
+        <p>Off the clock: hiking, running, jiu-jitsu.</p>
       </div>
     </div>
   </section>
 
   <section class="sec wrap" id="contact" aria-labelledby="contact-h">
-    <div class="sec__head"><h2 class="lab" id="contact-h">Contact</h2><p class="lab lab--mute">Full-time roles, freelance, or just to talk</p></div>
+    <div class="sec__head"><h2 class="lab" id="contact-h">Contact</h2></div>
     <div class="contact">
       <a class="contact__mail disp" href="mailto:{EMAIL}">Let’s talk</a>
       <div class="contact__row">
@@ -313,7 +305,7 @@ def build_project(i, p):
         f'''      <button class="gal__item" type="button" data-full="{pre}assets/img/{p["img"]}/{n}-lg.webp" aria-label="View larger: {e(alt)}">
         <img src="{pre}assets/img/{p["img"]}/{n}-sm.webp" alt="{e(alt)}" width="{w}" height="{h}" loading="{"eager" if k < 3 else "lazy"}" decoding="async">
       </button>''' for k, (n, w, h, alt) in enumerate(g))
-    did = ('<ul class="did">' + "".join(f"<li>{e(d)}</li>" for d in p["did"]) + "</ul>") if p["did"] else ""
+    did = ""
     blocks = ""
     for b in p.get("blocks", []):
         draft = ('<div class="draft"><span class="lab">Draft: needs your details</span><ul>' + "".join(f"<li>{e(d)}</li>" for d in b["draft"]) + "</ul></div>") if b.get("draft") else ""

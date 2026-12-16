@@ -1,7 +1,6 @@
 # Will Holman — Portfolio
 
-Static site. White paper, black ink, one typeface (Archivo, self-hosted), no
-libraries. The home page is about 13 KB of HTML, 18 KB of CSS and 5 KB of JS.
+Static site. White paper, black ink, Helvetica, no libraries and no web fonts.
 
 ## Preview locally
 
@@ -21,7 +20,6 @@ about.html, contact.html, projects/sports-posters.html   redirects for old links
 
 assets/css/site.css     all styling
 assets/js/site.js       menu, clock, logo slot, index preview, image viewer
-assets/fonts/           Archivo variable (subset), SIL Open Font License
 assets/img/             artwork as WebP, two sizes each
 
 tools/build.py          generates every HTML file; all copy lives here
