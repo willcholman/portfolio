@@ -1,179 +1,170 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home</title>
-<meta name="description" content="Will Holman — Marketing &amp; Design. Poster, merch, social and campaign design.">
-<meta name="theme-color" content="#000000">
+<meta name="description" content="Will Holman. Marketer in sports, music and esports.">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
-<script>
-  (function () {
-    try {
-      var t = localStorage.getItem('wh-theme');
-      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
-    } catch (e) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-  })();
-</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
-<body class="no-js" data-page="projects">
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<div class="intro" data-intro>
-  <div class="intro__stage" data-intro-stage></div>
-
-  <strong class="intro__mark"><span data-intro-mark><span class="name-light">W</span>H</span></strong>
-
-  <div class="intro__rule" data-intro-rule></div>
-  <div class="intro__meta" data-intro-meta>
-    <div class="intro__ticker"><span data-ticker="project">PROJECT</span></div>
-    <div class="intro__ticker" style="text-align:center"><span data-ticker="client">CLIENT</span></div>
-    <div class="intro__count" data-intro-count>00%</div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__left">
+    <a class="mark" href="./" aria-label="Will Holman, home">Will <b>Holman</b></a>
+    <time class="clock lab num" data-clock></time>
   </div>
-</div>
-
-<header class="header">
-  <div class="header__inner">
-    <div class="header__brand">
-      <a class="logo" href="./" aria-label="Will Holman — home"><span>W</span><span>H</span></a>
-      <time class="clock" data-clock></time>
-    </div>
-    <nav class="nav" aria-label="Primary">
-      <a class="nav__link" data-section="projects" href="./">Projects<svg class="nav__arrow arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg></a>
-      <a class="nav__link" data-section="about" href="about">About<svg class="nav__arrow arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg></a>
-      <a class="nav__link" data-section="contact" href="contact">Contact<svg class="nav__arrow arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg></a>
-      <button class="toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">
-        <span class="toggle__knob" aria-hidden="true"></span>
-        <span class="toggle__icon toggle__icon--sun" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg>
-        </span>
-        <span class="toggle__icon toggle__icon--moon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 14.9A8.6 8.6 0 0 1 9.1 3.6a8.6 8.6 0 1 0 11.3 11.3Z"/></svg>
-        </span>
-      </button>
-    </nav>
-  </div>
+  <button class="menu-btn lab" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">
+    <span data-menu-label>Menu</span><span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+  </button>
 </header>
 
-<main class="main" id="main">
-
-  <div class="home-head">
-    <div class="home-head__blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="shell">
-      <section class="hero">
-        <h1 class="hero__name reveal-line"><span data-hero-line><span class="name-light">Will</span> Holman</span></h1>
-        <p class="hero__tagline reveal-line"><span data-hero-line>Marketing &amp; Design</span></p>
-      </section>
+<nav class="menu" id="menu" data-menu aria-label="Site">
+  <div class="menu__body">
+    <ul class="menu__main disp">
+      <li><a href="./#work">Work</a></li>
+      <li><a href="./#about">About</a></li>
+      <li><a href="./#contact">Contact</a></li>
+    </ul>
+    <div class="menu__side">
+      <p class="lab lab--mute">Projects</p>
+      <a href="projects/sports-marketing">Sports Marketing</a><a href="projects/usc-esports">USC Esports</a><a href="projects/social-media">Social Media</a><a href="projects/merch-designs">Merch</a><a href="projects/promotional-material">Campaigns</a><a href="projects/tour-posters">Tour Posters</a>
     </div>
   </div>
+  <div class="menu__foot">
+    <ul><li><a class="lab" href="mailto:willcholman@gmail.com">willcholman@gmail.com</a></li><li><a class="lab" href="https://www.linkedin.com/in/willcholman/" target="_blank" rel="noopener">LinkedIn</a></li><li><a class="lab" href="https://www.instagram.com/willcholman" target="_blank" rel="noopener">Instagram</a></li><li><a class="lab" href="https://github.com/willcholman" target="_blank" rel="noopener">GitHub</a></li></ul>
+    <time class="clock lab num" data-clock></time>
+  </div>
+</nav>
 
-  <div class="shell">
-    <div class="piles">
-      <a class="pile" data-pile href="projects/social-media" aria-label="Social Media — view project">
-        <div class="pile__stage" data-pile-stage>
-        <img class="pile__card" style="z-index:1" src="assets/img/social-media/tdg-1-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-        <img class="pile__card" style="z-index:2" src="assets/img/social-media/rcm-3-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-        <img class="pile__card" style="z-index:3" src="assets/img/social-media/greener-2-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-        <img class="pile__card" style="z-index:4" src="assets/img/social-media/coggin-2-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-        <img class="pile__card" style="z-index:5" src="assets/img/social-media/seabrook-1-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-        <img class="pile__card" data-target style="z-index:6" src="assets/img/social-media/illumis-1-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-          <div class="pile__shape" data-pile-shape style="-webkit-mask-image:url('assets/img/social-media/illumis-1-sm.jpg');mask-image:url('assets/img/social-media/illumis-1-sm.jpg')"></div>
-          <span class="pile__label" data-pile-label>Social Media</span>
-        </div>
+<main id="main">
+
+  <section class="hero wrap">
+    <p class="hero__kick lab"><span>Marketing</span><span class="lab--mute">Sports · Music · Esports</span></p>
+    <h1 class="hero__title">
+      <span class="rise"><span>Marketer in sports,</span></span>
+      <span class="rise"><span>music and esports.</span></span>
+      <span class="rise"><span><b>I plan it, then I make it.</b></span></span>
+    </h1>
+    <div class="hero__row">
+      <p class="hero__lede">I’m Will Holman. I work in sports marketing at Upper Deck, and before that ran social for USC’s esports program and built merchandise for touring artists. I’m the marketer who can also open the file and finish the work.</p>
+      <div class="slot" data-slot><p class="lab lab--mute">Worked with</p><div class="slot__box"><div class="slot__item is-on"><span class="disp">Upper Deck</span></div><div class="slot__item"><img src="assets/img/usc-esports/logos/gamecock-esports.webp" alt="Gamecock Esports" decoding="async"></div><div class="slot__item"><img src="assets/img/merch-designs/logos/republic-records.webp" alt="Republic Records" decoding="async"></div><div class="slot__item"><img src="assets/img/social-media/logos/tdg.webp" alt="The Design Group" decoding="async"></div><div class="slot__item"><img src="assets/img/merch-designs/logos/zumiez.webp" alt="Zumiez" decoding="async"></div><div class="slot__item"><img src="assets/img/merch-designs/logos/atl.webp" alt="Atlantic Records" decoding="async"></div><div class="slot__item"><img src="assets/img/usc-esports/logos/usc.webp" alt="University of South Carolina" decoding="async"></div><div class="slot__item"><img src="assets/img/merch-designs/logos/city-morgue.webp" alt="City Morgue" decoding="async"></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="career-h">
+    <div class="sec__head"><h2 class="lab" id="career-h">Career line</h2><p class="lab lab--mute">Season · Team · Position</p></div>
+    <div role="table" aria-labelledby="career-h">
+      <div class="line__row line__row--cols lab" role="row"><span role="columnheader">Season</span><span role="columnheader">Team</span><span role="columnheader">Position</span><span role="columnheader">The line</span></div>
+      <div class="line__row" role="row">
+        <span class="line__season lab num" role="cell">Now</span>
+        <span class="line__team" role="cell">Upper Deck</span>
+        <span class="line__pos" role="cell">Sports marketing</span>
+        <span class="line__note" role="cell"><mark>one line on what you do there.</mark></span>
+      </div>
+      <div class="line__row" role="row">
+        <span class="line__season lab num" role="cell">2026</span>
+        <span class="line__team" role="cell">The Design Group</span>
+        <span class="line__pos" role="cell">Marketing intern</span>
+        <span class="line__note" role="cell">Social content for agency clients in wealth management, real estate and maritime.</span>
+      </div>
+      <div class="line__row" role="row">
+        <span class="line__season lab num" role="cell">2024–26</span>
+        <span class="line__team" role="cell">Gamecock Esports</span>
+        <span class="line__pos" role="cell">Social Media Manager</span>
+        <span class="line__note" role="cell">Ran social for USC’s esports program through an NECC championship season, steering content with analytics.</span>
+      </div>
+      <div class="line__row" role="row">
+        <span class="line__season lab num" role="cell">2019–</span>
+        <span class="line__team" role="cell">Freelance</span>
+        <span class="line__pos" role="cell">Designer and marketer</span>
+        <span class="line__note" role="cell">100+ merchandise designs. Tour collections for Republic Records artists. Retail work for Zumiez.</span>
+      </div>
+      <div class="line__row" role="row">
+        <span class="line__season lab num" role="cell">—</span>
+        <span class="line__team" role="cell">Own clothing line</span>
+        <span class="line__pos" role="cell">Founder</span>
+        <span class="line__note" role="cell">Product, content, storefront and fulfilment, run solo.</span>
+      </div>
+    </div>
+    <dl class="totals"><div><dt class="lab">Impressions</dt><dd class="disp num">1M+</dd></div><div><dt class="lab">Merch designs</dt><dd class="disp num">100+</dd></div><div><dt class="lab">Tour collections</dt><dd class="disp num">10+</dd></div><div><dt class="lab">Revenue, own line</dt><dd class="disp num">$8K</dd></div><div><dt class="lab">Continents shipped to</dt><dd class="disp num">5</dd></div></dl>
+  </section>
+
+  <section class="sec wrap" id="work" aria-labelledby="work-h">
+    <div class="sec__head"><h2 class="lab" id="work-h">Work</h2><p class="lab lab--mute num">6 collections</p></div>
+    <div class="index">
+      <a class="index__row" href="projects/sports-marketing" data-peek-src="assets/img/sports-posters/ufc-van-vs-taira-concept-sm.webp">
+        <span class="index__title disp">Sports Marketing</span>
+        <span class="index__meta lab"><span>Upper Deck · UFC concepts</span><span class="lab--mute num">9 pieces</span></span>
+        <img class="index__thumb" src="assets/img/sports-posters/ufc-van-vs-taira-concept-sm.webp" alt="" loading="lazy" decoding="async" width="64" height="64">
       </a>
-      <a class="pile" data-pile href="projects/usc-esports" aria-label="USC Esports — view project">
-        <div class="pile__stage" data-pile-stage>
-        <img class="pile__card" style="z-index:1" src="assets/img/usc-esports/playoffs-gameday-graphic-for-usc-gamecok-esports-smash-bros-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-        <img class="pile__card" style="z-index:2" src="assets/img/usc-esports/season-start-usc-esports-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-        <img class="pile__card" style="z-index:5" src="assets/img/usc-esports/usc-player-introduction-post-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-        <img class="pile__card" style="z-index:3" src="assets/img/usc-esports/gameday-usc-cs2-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-        <img class="pile__card" style="z-index:4" src="assets/img/usc-esports/usc-pubg-1st-place-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-        <img class="pile__card" data-target style="z-index:6" src="assets/img/usc-esports/necc-champions-for-usc-esports-sm.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-          <div class="pile__shape" data-pile-shape style="-webkit-mask-image:url('assets/img/usc-esports/necc-champions-for-usc-esports-sm.jpg');mask-image:url('assets/img/usc-esports/necc-champions-for-usc-esports-sm.jpg')"></div>
-          <span class="pile__label" data-pile-label>USC Esports</span>
-        </div>
+      <a class="index__row" href="projects/usc-esports" data-peek-src="assets/img/usc-esports/necc-champions-for-usc-esports-sm.webp">
+        <span class="index__title disp">USC Esports</span>
+        <span class="index__meta lab"><span>Social media management</span><span class="lab--mute num">12 pieces</span></span>
+        <img class="index__thumb" src="assets/img/usc-esports/necc-champions-for-usc-esports-sm.webp" alt="" loading="lazy" decoding="async" width="64" height="64">
       </a>
-      <a class="pile" data-pile href="projects/promotional-material" aria-label="Promotional Material — view project">
-        <div class="pile__stage" data-pile-stage>
-        <img class="pile__card" style="z-index:1" src="assets/img/promotional-material/honda-1-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:2" src="assets/img/promotional-material/honda-2-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:3" src="assets/img/promotional-material/engage-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:4" src="assets/img/promotional-material/unausa-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:5" src="assets/img/promotional-material/carver-insurance-1-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" data-target style="z-index:6" src="assets/img/promotional-material/honda-3-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          <div class="pile__shape" data-pile-shape style="-webkit-mask-image:url('assets/img/promotional-material/honda-3-sm.jpg');mask-image:url('assets/img/promotional-material/honda-3-sm.jpg')"></div>
-          <span class="pile__label" data-pile-label>Promotional Material</span>
-        </div>
+      <a class="index__row" href="projects/social-media" data-peek-src="assets/img/social-media/illumis-1-sm.webp">
+        <span class="index__title disp">Social Media</span>
+        <span class="index__meta lab"><span>The Design Group · Agency</span><span class="lab--mute num">14 pieces</span></span>
+        <img class="index__thumb" src="assets/img/social-media/illumis-1-sm.webp" alt="" loading="lazy" decoding="async" width="64" height="64">
       </a>
-      <a class="pile" data-pile href="projects/merch-designs" aria-label="Merch Designs — view project">
-        <div class="pile__stage" data-pile-stage>
-        <img class="pile__card" style="z-index:1" src="assets/img/merch-designs/design-for-zillakami-sm.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:2" src="assets/img/merch-designs/design-for-klean-up-krew-racing-sm.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:3" src="assets/img/merch-designs/design-for-sosmula-nyc-sm.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:4" src="assets/img/merch-designs/design-for-kamaara-villains-sm.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:5" src="assets/img/merch-designs/official-design-for-city-morgue-band-sm.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" data-target style="z-index:6" src="assets/img/merch-designs/official-design-for-zumiez-dog-years-sm.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          <div class="pile__shape" data-pile-shape style="-webkit-mask-image:url('assets/img/merch-designs/official-design-for-zumiez-dog-years-sm.png');mask-image:url('assets/img/merch-designs/official-design-for-zumiez-dog-years-sm.png')"></div>
-          <span class="pile__label" data-pile-label>Merch<br>Designs</span>
-        </div>
+      <a class="index__row" href="projects/merch-designs" data-peek-src="assets/img/merch-designs/official-design-for-zumiez-dog-years-sm.webp">
+        <span class="index__title disp">Merch</span>
+        <span class="index__meta lab"><span>Music · Retail · Own label</span><span class="lab--mute num">12 pieces</span></span>
+        <img class="index__thumb" src="assets/img/merch-designs/official-design-for-zumiez-dog-years-sm.webp" alt="" loading="lazy" decoding="async" width="64" height="64">
       </a>
-      <a class="pile" data-pile href="projects/sports-posters" aria-label="Sports Posters — view project">
-        <div class="pile__stage" data-pile-stage>
-        <img class="pile__card" style="z-index:1" src="assets/img/sports-posters/ufc-300-concept-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:2" src="assets/img/sports-posters/ufc-320-concept-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:3" src="assets/img/sports-posters/ufc-mexico-concept-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:4" src="assets/img/sports-posters/ufc-313-concept-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:5" src="assets/img/sports-posters/ufc-329-concept-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" data-target style="z-index:6" src="assets/img/sports-posters/ufc-van-vs-taira-concept-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          <div class="pile__shape" data-pile-shape style="-webkit-mask-image:url('assets/img/sports-posters/ufc-van-vs-taira-concept-sm.jpg');mask-image:url('assets/img/sports-posters/ufc-van-vs-taira-concept-sm.jpg')"></div>
-          <span class="pile__label" data-pile-label>Sports Posters</span>
-        </div>
+      <a class="index__row" href="projects/promotional-material" data-peek-src="assets/img/promotional-material/honda-3-sm.webp">
+        <span class="index__title disp">Campaigns</span>
+        <span class="index__meta lab"><span>Print · Out-of-home · Direct mail</span><span class="lab--mute num">11 pieces</span></span>
+        <img class="index__thumb" src="assets/img/promotional-material/honda-3-sm.webp" alt="" loading="lazy" decoding="async" width="64" height="64">
       </a>
-      <a class="pile" data-pile href="projects/tour-posters" aria-label="Tour Posters — view project">
-        <div class="pile__stage" data-pile-stage>
-        <img class="pile__card" style="z-index:1" src="assets/img/tour-posters/yeat-tour-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:2" src="assets/img/tour-posters/zillakami-tour-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:3" src="assets/img/tour-posters/opium-tour-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:4" src="assets/img/tour-posters/samurai-tour-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" style="z-index:5" src="assets/img/tour-posters/joji-tour-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="pile__card" data-target style="z-index:6" src="assets/img/tour-posters/takanaka-tour-sm.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          <div class="pile__shape" data-pile-shape style="-webkit-mask-image:url('assets/img/tour-posters/takanaka-tour-sm.jpg');mask-image:url('assets/img/tour-posters/takanaka-tour-sm.jpg')"></div>
-          <span class="pile__label" data-pile-label>Tour Posters</span>
-        </div>
+      <a class="index__row" href="projects/tour-posters" data-peek-src="assets/img/tour-posters/takanaka-tour-sm.webp">
+        <span class="index__title disp">Tour Posters</span>
+        <span class="index__meta lab"><span>Music</span><span class="lab--mute num">9 pieces</span></span>
+        <img class="index__thumb" src="assets/img/tour-posters/takanaka-tour-sm.webp" alt="" loading="lazy" decoding="async" width="64" height="64">
       </a>
     </div>
-  </div>
+  </section>
 
-  <footer class="footer shell">
-    <p>&copy;&#65038; 2026 Will Holman</p>
-    <nav class="footer__social" aria-label="Social">
-      <a href="https://www.linkedin.com/in/willcholman/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://www.instagram.com/willcholman" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://github.com/willcholman" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="mailto:willcholman@gmail.com">Email</a>
-    </nav>
-  </footer>
+  <section class="sec wrap" id="about" aria-labelledby="about-h">
+    <div class="sec__head"><h2 class="lab" id="about-h">About</h2><p class="lab lab--mute">Will Holman</p></div>
+    <div class="about">
+      <img class="about__img" src="assets/img/about/portrait.webp" alt="Portrait of Will Holman" width="1200" height="900" loading="lazy" decoding="async">
+      <div class="about__text">
+        <p>I’m a marketer with an advertising degree from the University of South Carolina and a designer’s hands. I like visual storytelling, and working with other people to turn loose ideas into work that feels clean, intentional and true to the brand.</p>
+        <p>Away from work I hike, run and follow mixed martial arts closely, which is where the sports work started.</p>
+        <dl class="facts">
+          <div><dt class="lab">Education</dt><dd>University of South Carolina, Bachelor of Advertising, 2026. GPA 4.0. Minors in Marketing and Business Administration.<br>Technical College of the Lowcountry, Associate in Arts, 2024.</dd></div>
+          <div><dt class="lab">Toolkit</dt><dd>Google Analytics and social insights. Adobe Photoshop, Illustrator and Premiere Pro. Shopify and Big Cartel. Excel, Word, PowerPoint. IBM AI certified.</dd></div>
+          <div><dt class="lab">Off the clock</dt><dd>Hiking, running, jiu-jitsu, fight nights.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="contact" aria-labelledby="contact-h">
+    <div class="sec__head"><h2 class="lab" id="contact-h">Contact</h2><p class="lab lab--mute">Full-time roles, freelance, or just to talk</p></div>
+    <div class="contact">
+      <a class="contact__mail disp" href="mailto:willcholman@gmail.com">Let’s talk</a>
+      <div class="contact__row">
+        <ul><li><a class="lab link" href="mailto:willcholman@gmail.com">willcholman@gmail.com</a></li><li><a class="lab link" href="https://www.linkedin.com/in/willcholman/" target="_blank" rel="noopener">LinkedIn <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg></a></li><li><a class="lab link" href="https://www.instagram.com/willcholman" target="_blank" rel="noopener">Instagram <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg></a></li><li><a class="lab link" href="https://github.com/willcholman" target="_blank" rel="noopener">GitHub <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg></a></li></ul>
+        <button class="lab pill" type="button" data-copy="willcholman@gmail.com">Copy email address</button>
+      </div>
+    </div>
+  </section>
 </main>
 
-<script>
-  // hide the masthead copy before first paint so it can rise in behind the intro
-  (function () {
-    var lines = document.querySelectorAll('[data-hero-line]');
-    for (var i = 0; i < lines.length; i++) {
-      lines[i].style.transform = 'translateY(110%)';
-      lines[i].style.opacity = '0';
-    }
-  })();
-</script>
+<div class="peek" data-peek aria-hidden="true"><img alt=""></div>
 
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/site.js"></script>
-<script src="assets/js/pile.js"></script>
-<script src="assets/js/intro.js"></script>
+<footer class="foot wrap lab">
+  <p>&copy;&#65038; 2026 Will Holman</p>
+  <time class="num" data-clock></time>
+  <a href="#main">Back to top</a>
+</footer>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

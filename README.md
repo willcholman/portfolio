@@ -1,89 +1,50 @@
 # Will Holman — Portfolio
 
-Static site. No build step, no dependencies to install. Black and white, Helvetica,
-dark mode by default.
+Static site. White paper, black ink, one typeface (Archivo, self-hosted), no
+libraries. The home page is about 13 KB of HTML, 18 KB of CSS and 5 KB of JS.
 
 ## Preview locally
 
 ```
-powershell -ExecutionPolicy Bypass -File tools\serve.ps1
+python3 tools/serve.py
 ```
 
-Then open <http://localhost:8123>. Ctrl+C to stop.
-
-(You can also just double-click `index.html`, but the browser blocks `localStorage`
-on `file://`, so the light/dark preference won't stick. Use the server.)
+Then open <http://localhost:8123>.
 
 ## Structure
 
 ```
-index.html              landing page — intro animation, masthead, the six piles
-about.html              portrait, bio, social icons
-contact.html            mailto form + direct links
-projects/*.html         one page per project (generated)
+index.html              home: intro, career line, work index, about, contact
+projects/*.html         one page per collection
+about.html, contact.html, projects/sports-posters.html   redirects for old links
+404.html
 
-assets/css/site.css     all styling, both themes
-assets/js/site.js       theme toggle, scroll reveals, contact form
-assets/js/intro.js      entrance animation
-assets/js/pile.js       pile → morph → shape → scatter interaction
-assets/js/lightbox.js   click-to-zoom viewer on project pages
-assets/js/data.js       intro payload (generated)
-assets/vendor/          GSAP 3.13, vendored locally
-assets/img/             web-ready artwork (originals are gitignored)
+assets/css/site.css     all styling
+assets/js/site.js       menu, clock, logo slot, index preview, image viewer
+assets/fonts/           Archivo variable (subset), SIL Open Font License
+assets/img/             artwork as WebP, two sizes each
 
-tools/generate.ps1      rebuilds index.html, projects/*.html and data.js
-tools/serve.ps1         local preview server
+tools/build.py          generates every HTML file; all copy lives here
+tools/optimize_images.py  converts new artwork to WebP
+tools/serve.py          local preview
 ```
 
-## Adding or changing artwork
+## Editing
 
-1. Drop new full-resolution files into the matching source folder
-   (`Tour Posters/`, `Merch Designs/`, …).
-2. Run the asset pipeline to produce web-sized copies in `assets/img/`.
-3. Run `tools\generate.ps1` to rebuild the project pages and intro payload.
+Copy, project order, career rows and the logo lists are all at the top of
+`tools/build.py`. Edit there and run `python3 tools/build.py`; don't edit the
+generated HTML by hand.
 
-To change which images appear in a pile, or which one the pile morphs into,
-edit the `pile` and `target` fields in the `$Projects` block at the top of
-`tools/generate.ps1`, then re-run it.
+Anything marked `DRAFT` in `build.py` renders with a visible marker on the
+page. Search for it before publishing.
 
-Everything else — copy, links, layout — is plain HTML you can edit directly.
+## Adding artwork
 
-## Deploying to GitHub Pages
+1. Put the full-size file in `assets/img/<collection>/` named `<name>-lg.jpg`
+   or `<name>-lg.png` (or a `.gif`).
+2. `python3 tools/optimize_images.py`
+3. `python3 tools/build.py`
 
-The remote is <https://github.com/willcholman/portfolio.git>. To publish:
+## Deploying
 
-```
-git push origin main
-```
-
-Then in the repo's **Settings → Pages**, set Source to `main` / `/ (root)`.
-
-## Custom domain — currently OFF
-
-The site is presently published at **<https://willcholman.github.io/portfolio/>**.
-
-The custom domain is deliberately disabled: `actions/deploy-pages` was timing out
-while waiting for the site to become reachable, and a custom domain whose HTTPS
-certificate has not been issued yet can keep that wait hanging. Publishing to the
-default domain first breaks the circular dependency.
-
-**To switch `willcholman.com` back on** once the site is deploying reliably:
-re-create a `CNAME` file in the repo root containing `willcholman.com`, or set it
-under Settings → Pages → Custom domain. Then wait for the certificate and tick
-**Enforce HTTPS**.
-
-The DNS is already correct and verified, and lives at Namecheap (BasicDNS,
-`dns1/dns2.registrar-servers.com`) under **Domain List → Manage → Advanced DNS**:
-
-| Type  | Host | Value                  |
-|-------|------|------------------------|
-| A     | `@`  | 185.199.108.153        |
-| A     | `@`  | 185.199.109.153        |
-| A     | `@`  | 185.199.110.153        |
-| A     | `@`  | 185.199.111.153        |
-| CNAME | `www`| `willcholman.github.io.`|
-
-Every link and asset reference in this site is relative, so it works at the
-domain root, at `/portfolio/`, and from the local preview server alike. If you
-ever add a path starting with `/`, it will break on the subpath. Keep paths
-relative.
+Pushing to `main` deploys to GitHub Pages (willcholman.com).
