@@ -32,11 +32,12 @@ BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.
 PROJECTS = [
     dict(
         slug="upper-deck", img="upper-deck", title="Upper Deck", kind="Sports marketing",
-        role="Sports marketing", org="Upper Deck",
+        role="Sports marketing, contests, campaigns, partnerships, social", org="Upper Deck",
         lede="Sports marketing for Upper Deck.",
         old=["sports-marketing"],
         did=[],
         lead=["my-mvp-ultimate-fan-experience", "my-mvp-vote-team", "stature-gretzky", "exquisite-mcdavid", "two-of-a-kind-mcdavid", "allure-2026-27", "tim-hortons-mckenna", "black-diamond-canadiens", "stature-sennecke", "my-mvp-vote-ultimate", "my-mvp-fan-cards"],
+        groups=[("My MVP contest", ("my-mvp",)), ("Social", ("two-of-a-kind", "allure")), ("Card highlights", ("stature", "exquisite", "tim-hortons", "black-diamond"))],
         peek="my-mvp-ultimate-fan-experience",
         logos=[("img", "sports-marketing/logos/upper-deck.webp", "Upper Deck"), ("img", "sports-marketing/logos/nhl.webp", "NHL")],
     ),
@@ -337,7 +338,7 @@ def build_project(i, p):
             items = "\n".join(
                 f'''      <button class="gal__item" type="button" data-full="{pre}assets/img/{p["img"]}/{n}-lg.webp" aria-label="View larger: {e(alt)}">
         <img src="{pre}assets/img/{p["img"]}/{n}-sm.webp" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">
-      </button>''' for (n, w, h, alt) in g if n.startswith(prefix))
+      </button>''' for (n, w, h, alt) in g if n.startswith(prefix if isinstance(prefix, tuple) else (prefix,)))
             gal += f'''
     <section class="block block--group">
       <div class="block__head"><h2 class="lab">{e(label)}</h2></div>
