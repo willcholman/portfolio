@@ -328,10 +328,11 @@ main { padding-top: var(--head); }
 .draft li { padding: 3px 0 3px 1.2em; text-indent: -1.2em; font-size: 15px; }
 .draft li::before { content: "?  "; font-weight: 700; }
 
-.gal { column-count: 4; column-gap: clamp(10px, 1.4vw, 20px); margin-top: clamp(18px, 3vh, 30px); }
-@media (max-width: 1000px) { .gal { column-count: 2; } }
-@media (max-width: 520px) { .gal { column-count: 1; } }
-.gal__item { display: block; width: 100%; margin-bottom: clamp(10px, 1.4vw, 20px); break-inside: avoid; cursor: zoom-in; background: var(--wash); }
+/* Rows of four, filled left to right: a short last row sits flush left. */
+.gal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); align-items: start; margin-top: clamp(18px, 3vh, 30px); }
+@media (max-width: 1000px) { .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .gal { grid-template-columns: 1fr; } }
+.gal__item { display: block; width: 100%; cursor: zoom-in; background: var(--wash); }
 .gal--cut .gal__item { background: #ededea; }
 .gal__item img { width: 100%; transition: opacity 0.2s; }
 .gal__item:hover img { opacity: 0.86; }

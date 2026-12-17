@@ -33,7 +33,7 @@ PROJECTS = [
     dict(
         slug="upper-deck", img=None, title="Upper Deck", kind="Sports marketing",
         role="Sports marketing", org="Upper Deck",
-        lede="Marketing for Upper Deck’s sports presence.",
+        lede="Sports marketing for Upper Deck.",
         old=["sports-marketing"],
         did=[],
         lead=[], peek=None,
@@ -41,7 +41,7 @@ PROJECTS = [
     ),
     dict(
         slug="the-design-group", img="social-media", title="The Design Group", kind="Digital marketing", old=["social-media"],
-        role="Digital marketing", org="The Design Group",
+        role="Digital marketing, graphic design, SEO", org="The Design Group",
         lede="Social, blogs and SEO for 17+ agency clients.",
         did=[
             "Wrote and designed posts for client accounts, each to its own brand voice.",
@@ -112,9 +112,8 @@ PROJECTS = [
 # A few more sentences under each project's lede.
 MORE = {
     "upper-deck": [
-        "I’ve produced 30+ 5x7 promo cards for autograph signings, collaborating with NHL teams across North America.",
-        "I also ran My MVP, a fan contest that named a top fan for every NHL team, then brought in 5,000+ fan votes to crown the Ultimate MVP.",
         "Day to day, I coordinate social graphics with the social media and design teams to promote upcoming trading card releases and company news, and help launch the news and materials behind Upper Deck’s presence at trade shows and expos.",
+        "I’ve also produced 30+ 5x7 promo cards for autograph signings, collaborating with NHL teams across North America, and ran My MVP, a fan contest that named a top fan for every NHL team, then brought in 5,000+ fan votes to crown the Ultimate MVP.",
     ],
     "the-design-group": [
         "At The Design Group in Charleston, I handled digital marketing for 17+ client brands: monthly content calendars, platform-specific copy, designed and scheduled posts, blogs and SEO.",
