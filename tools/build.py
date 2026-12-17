@@ -114,6 +114,7 @@ MORE = {
     "upper-deck": [
         "I’ve produced 30+ 5x7 promo cards for autograph signings, collaborating with NHL teams across North America.",
         "I also ran My MVP, a fan contest that named a top fan for every NHL team, then brought in 5,000+ fan votes to crown the Ultimate MVP.",
+        "Day to day, I coordinate social graphics with the social media and design teams to promote upcoming trading card releases and company news, and help launch the news and materials behind Upper Deck’s presence at trade shows and expos.",
     ],
     "the-design-group": [
         "At The Design Group in Charleston, I handled digital marketing for 17+ client brands: monthly content calendars, platform-specific copy, designed and scheduled posts, blogs and SEO.",
