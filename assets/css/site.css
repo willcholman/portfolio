@@ -258,7 +258,7 @@ main { padding-top: var(--head); }
 /* ---------- About --------------------------------------------------------- */
 .about { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 9.4fr); gap: var(--gut); padding-top: clamp(20px, 4vh, 40px); }
 .about__img { width: 100%; background: var(--wash); }
-.about__text h1, .about__text p { font-weight: 400; font-size: clamp(1.25rem, calc(2.3 * var(--u)), 2.1rem); line-height: 1.16; letter-spacing: -0.035em; }
+.about__text h1, .about__text p { font-weight: 400; font-size: clamp(1.5rem, calc(2.76 * var(--u)), 2.52rem); line-height: 1.16; letter-spacing: -0.035em; }
 .about__text > * + * { margin-top: 0.75em; }
 .hero .about { padding-top: 0; animation: fade 0.5s both; }
 
@@ -266,7 +266,7 @@ main { padding-top: var(--head); }
 .facts div { display: grid; grid-template-columns: minmax(92px, 1fr) minmax(0, 4fr); gap: 6px var(--gut); padding: 13px 0; border-bottom: 1px solid var(--line); }
 .facts dt { color: var(--mute); padding-top: 0.4em; }
 .facts dd { font-size: 15px; }
-@media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about__img { max-width: 233px; } }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about__img { max-width: 280px; } }
 
 /* ---------- Contact ------------------------------------------------------- */
 .contact { padding-top: clamp(22px, 4vh, 44px); padding-bottom: clamp(40px, 8vh, 90px); }
@@ -389,7 +389,7 @@ main { padding-top: var(--head); }
 @media (min-width: 1000px) {
   .split {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     grid-template-areas: "about work" "contact work";
     grid-template-rows: auto 1fr;
     column-gap: clamp(40px, calc(5 * var(--u)), 96px);
@@ -403,7 +403,7 @@ main { padding-top: var(--head); }
 
   .split .name { font-size: clamp(3.4rem, calc(6.2 * var(--u)), 7rem); margin-bottom: clamp(18px, 3vh, 32px); }
   .split .about { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(16px, calc(1.6 * var(--u)), 28px); }
-  .split .about__text h1, .split .about__text p { font-size: clamp(1rem, calc(1.25 * var(--u)), 1.3rem); line-height: 1.24; letter-spacing: -0.02em; }
+  .split .about__text h1, .split .about__text p { font-size: clamp(1.2rem, calc(1.5 * var(--u)), 1.56rem); line-height: 1.24; letter-spacing: -0.02em; }
 
   .split .index__row { padding: clamp(6px, 1vh, 12px) 0 clamp(4px, 0.6vh, 8px); }
   .split .index__title { font-size: clamp(2rem, calc(3.9 * var(--u)), 4.4rem); }
