@@ -10,7 +10,7 @@
   function setMenu(open) {
     root.classList.toggle("menu-open", open);
     btn.setAttribute("aria-expanded", String(open));
-    btn.querySelector("[data-menu-label]").textContent = open ? "Close" : "Menu";
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     if (menu) menu.inert = !open;
   }
   if (btn && menu) {
@@ -67,6 +67,7 @@
     var shots = [], big = view.querySelector("img"), i = 0;
     var show = function (n) {
       i = (n + shots.length) % shots.length;
+      var sel = window.getSelection && getSelection(); if (sel && sel.rangeCount) sel.removeAllRanges();
       big.src = shots[i].getAttribute("data-full");
       big.alt = shots[i].querySelector("img").alt;
     };
