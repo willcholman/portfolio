@@ -31,12 +31,13 @@ BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.
 # DRAFT marks copy that is waiting on real details from Will.
 PROJECTS = [
     dict(
-        slug="upper-deck", img=None, title="Upper Deck", kind="Sports marketing",
+        slug="upper-deck", img="upper-deck", title="Upper Deck", kind="Sports marketing",
         role="Sports marketing", org="Upper Deck",
         lede="Sports marketing for Upper Deck.",
         old=["sports-marketing"],
         did=[],
-        lead=[], peek=None,
+        lead=["my-mvp-ultimate-fan-experience", "my-mvp-vote-team", "stature-gretzky", "exquisite-mcdavid", "two-of-a-kind-mcdavid", "allure-2026-27", "tim-hortons-mckenna", "black-diamond-canadiens", "stature-sennecke", "my-mvp-vote-ultimate", "my-mvp-fan-cards"],
+        peek="my-mvp-ultimate-fan-experience",
         logos=[("img", "sports-marketing/logos/upper-deck.webp", "Upper Deck"), ("img", "sports-marketing/logos/nhl.webp", "NHL")],
     ),
     dict(
