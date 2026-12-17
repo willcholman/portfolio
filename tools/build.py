@@ -7,7 +7,7 @@ All copy lives in this file. Galleries are read from assets/img/<slug>/, so
 adding artwork is: drop the file in, run tools/optimize_images.py, run this.
 No dependencies beyond Python 3 and Pillow (for image dimensions).
 """
-import base64, html, os, re, secrets
+import base64, hashlib, html, os, re, secrets
 from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -141,6 +141,16 @@ MORE = {
 }
 
 
+
+def _ver(rel):
+    """Short content hash, so browsers fetch new CSS/JS the moment it changes."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), rel), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:10]
+
+
+V_CSS = _ver("assets/css/site.css")
+V_JS = _ver("assets/js/site.js")
+
 def gallery(p):
     if not p["img"]:
         return []
@@ -213,7 +223,7 @@ def head(title, desc, pre, preload_img=None, body_cls=""):
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="{pre}assets/favicon.svg">{extra}
-<link rel="stylesheet" href="{pre}assets/css/site.css">
+<link rel="stylesheet" href="{pre}assets/css/site.css?v={V_CSS}">
 <script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
 </head>
 <body{f' class="{body_cls}"' if body_cls else ""}>
@@ -260,7 +270,7 @@ def foot(pre):
 <footer class="foot wrap lab">
   <p>&copy;&#65038; 2026 Will Holman</p>
 </footer>
-<script src="{pre}assets/js/site.js" defer></script>
+<script src="{pre}assets/js/site.js?v={V_JS}" defer></script>
 </body>
 </html>
 '''
