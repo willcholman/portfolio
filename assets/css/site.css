@@ -336,15 +336,22 @@ main { padding-top: var(--head); }
 /* ---------- Viewer -------------------------------------------------------- */
 .view { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
 .view::backdrop { background: var(--paper); }
-.view[open] { display: grid; grid-template-columns: clamp(52px, 6vw, 96px) minmax(0, 1fr) clamp(52px, 6vw, 96px); grid-template-rows: var(--head) minmax(0, 1fr) var(--head); animation: fade 0.16s both; }
-.view__stage { grid-column: 2; grid-row: 2; min-height: 0; display: grid; place-items: center; }
-.view__stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; min-height: 0; }
-.view__btn { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; transition: opacity 0.2s, transform 0.3s var(--ease); }
-.view__btn svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: square; }
+.view[open] { display: block; animation: fade 0.16s both; }
+/* The frame shrinks to the photo, so the controls sit just outside its edges. */
+.view { --btn: 44px; --off: 8px; }
+.view__stage { width: 100%; height: 100%; display: grid; place-items: center; }
+.view__frame { position: relative; line-height: 0; }
+.view__frame img {
+  display: block; width: auto; height: auto; object-fit: contain;
+  max-width: calc(100vw - 2 * (var(--btn) + var(--off) + 8px));
+  max-height: calc(100dvh - 2 * var(--head));
+}
+.view__btn { position: absolute; display: grid; place-items: center; width: var(--btn); height: var(--btn); padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; transition: opacity 0.2s, transform 0.3s var(--ease); }
+.view__btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: square; }
 .view__btn:hover { opacity: 0.55; }
-.view__close { grid-column: 1; grid-row: 1; align-self: center; justify-self: start; margin-left: calc(var(--gut) - 12px); }
-.view__prev { grid-column: 1; grid-row: 2; align-self: center; justify-self: center; }
-.view__next { grid-column: 3; grid-row: 2; align-self: center; justify-self: center; }
+.view__prev { right: calc(100% + var(--off)); }
+.view__next { left: calc(100% + var(--off)); }
+.view__prev, .view__next { top: 50%; margin-top: calc(var(--btn) / -2); }
 .view__prev:hover { transform: translateX(-3px); }
 .view__next:hover { transform: translateX(3px); }
 

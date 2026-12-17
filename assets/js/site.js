@@ -76,10 +76,10 @@
       shots = all("[data-full]");
       show(shots.indexOf(s)); view.showModal();
     });
-    view.querySelector("[data-view-close]").addEventListener("click", function () { view.close(); });
     view.querySelector("[data-view-prev]").addEventListener("click", function () { show(i - 1); });
     view.querySelector("[data-view-next]").addEventListener("click", function () { show(i + 1); });
-    view.addEventListener("click", function (e) { if (e.target === view || e.target.classList.contains("view__stage")) view.close(); });
+    // Anywhere but the photo and its arrows closes the viewer.
+    view.addEventListener("click", function (e) { if (e.target !== big && !e.target.closest(".view__btn")) view.close(); });
     view.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") show(i - 1);
       if (e.key === "ArrowRight") show(i + 1);

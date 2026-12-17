@@ -7,7 +7,7 @@ All copy lives in this file. Galleries are read from assets/img/<slug>/, so
 adding artwork is: drop the file in, run tools/optimize_images.py, run this.
 No dependencies beyond Python 3 and Pillow (for image dimensions).
 """
-import base64, html, os, re, secrets
+import base64, hashlib, html, os, re, secrets
 from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -32,7 +32,6 @@ e = html.escape
 # the visitor's browser. Without the variable set, the existing built page is kept.
 LOCKED = {"upper-deck": "UPPER_DECK_PASSWORD"}
 ARROW = '<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg>'
-CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'
 PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>'
 NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>'
 BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.5L3 6l2.5 2.5"/></svg>'
@@ -141,6 +140,16 @@ MORE = {
 }
 
 
+
+def _ver(rel):
+    """Short content hash, so browsers fetch new CSS/JS the moment it changes."""
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), rel), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:10]
+
+
+V_CSS = _ver("assets/css/site.css")
+V_JS = _ver("assets/js/site.js")
+
 def gallery(p):
     if not p["img"]:
         return []
@@ -213,7 +222,7 @@ def head(title, desc, pre, preload_img=None, body_cls=""):
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="{pre}assets/favicon.svg">{extra}
-<link rel="stylesheet" href="{pre}assets/css/site.css">
+<link rel="stylesheet" href="{pre}assets/css/site.css?v={V_CSS}">
 <script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
 </head>
 <body{f' class="{body_cls}"' if body_cls else ""}>
@@ -222,7 +231,7 @@ def head(title, desc, pre, preload_img=None, body_cls=""):
 
 
 def chrome(pre):
-    home = pre or "./"
+    home = f"{pre}home"
     projects = "".join(f'<a href="{pre}projects/{p["slug"]}">{e(p["title"])}</a>' for p in PROJECTS)
     social = "".join(f'<li><a class="lab" href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SOCIAL)
     return f'''<header class="top">
@@ -260,7 +269,7 @@ def foot(pre):
 <footer class="foot wrap lab">
   <p>&copy;&#65038; 2026 Will Holman</p>
 </footer>
-<script src="{pre}assets/js/site.js" defer></script>
+<script src="{pre}assets/js/site.js?v={V_JS}" defer></script>
 </body>
 </html>
 '''
@@ -316,7 +325,7 @@ def build_home():
 </main>
 
 {foot(pre)}'''
-    write("index.html", head("Home", "Will Holman, a marketer in Southern California, currently in sports marketing at Upper Deck.", pre, body_cls="home") + body)
+    write("home.html", head("Home", "Will Holman, a marketer in Southern California, currently in sports marketing at Upper Deck.", pre, body_cls="home") + body)
 
 
 def build_project(i, p):
@@ -385,17 +394,20 @@ def build_project(i, p):
     body = f'''{chrome(pre)}
 <main id="main">
   <article class="proj wrap">
-    <a class="back" href="{pre}#work" aria-label="Back to all work">{BACK}</a>
+    <a class="back" href="{pre}home#work" aria-label="Back to all work">{BACK}</a>
     <h1 class="proj__title disp">{e(p["title"])}</h1>
 {inner}
   </article>
 </main>
 
 <dialog class="view" data-view aria-label="Image viewer">
-  <button class="view__btn view__close" type="button" data-view-close aria-label="Close">{CLOSE}</button>
-  <button class="view__btn view__prev" type="button" data-view-prev aria-label="Previous image">{PREV}</button>
-  <div class="view__stage"><img alt=""></div>
-  <button class="view__btn view__next" type="button" data-view-next aria-label="Next image">{NEXT}</button>
+  <div class="view__stage">
+    <div class="view__frame">
+      <img alt="">
+      <button class="view__btn view__prev" type="button" data-view-prev aria-label="Previous image">{PREV}</button>
+      <button class="view__btn view__next" type="button" data-view-next aria-label="Next image">{NEXT}</button>
+    </div>
+  </div>
 </dialog>
 {foot(pre)}'''
     desc = "Password protected." if p["slug"] in LOCKED else p["lede"]
@@ -438,7 +450,7 @@ def build_404():
   <section class="lost wrap">
     <p class="lab lab--mute">Page not found</p>
     <h1 class="disp">404</h1>
-    <p><a class="lab link" href="/">Back to the home page {ARROW}</a></p>
+    <p><a class="lab link" href="/home">Back to the home page {ARROW}</a></p>
   </section>
 </main>
 {foot(pre)}'''
@@ -458,5 +470,10 @@ if __name__ == "__main__":
     for i, p in enumerate(PROJECTS):
         build_project(i, p)
     build_404()
-    redirect("about.html", "./#about")
-    redirect("contact.html", "./#contact")
+    redirect("about.html", "home#about")
+    redirect("contact.html", "home#contact")
+    # The home page lives at /home; the bare domain forwards there, keeping any #section.
+    write("index.html", '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Will Holman</title>'
+          '<script>location.replace("home" + location.hash)</script>'
+          '<meta http-equiv="refresh" content="0; url=home"><link rel="canonical" href="home"></head>'
+          '<body><a href="home">Will Holman</a></body></html>\n')
