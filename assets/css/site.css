@@ -337,15 +337,12 @@ main { padding-top: var(--head); }
 .view { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
 .view::backdrop { background: var(--paper); }
 .view[open] { display: block; animation: fade 0.16s both; }
-/* The frame shrinks to the photo, so the controls sit just outside its edges. */
-.view { --btn: 44px; --off: 8px; }
+/* A fixed box holds every photo, so the arrows outside it never move
+   from one photo to the next, whatever the photo's size. */
+.view { --btn: 44px; --off: 12px; --boxh: calc(100dvh - 2 * var(--head)); --boxw: min(calc(100vw - 2 * (var(--btn) + var(--off) + 8px)), calc(var(--boxh) * 1.2)); }
 .view__stage { width: 100%; height: 100%; display: grid; place-items: center; }
-.view__frame { position: relative; line-height: 0; }
-.view__frame img {
-  display: block; width: auto; height: auto; object-fit: contain;
-  max-width: calc(100vw - 2 * (var(--btn) + var(--off) + 8px));
-  max-height: calc(100dvh - 2 * var(--head));
-}
+.view__frame { position: relative; width: var(--boxw); height: var(--boxh); display: grid; place-items: center; }
+.view__frame img { display: block; max-width: var(--boxw); max-height: var(--boxh); width: auto; height: auto; object-fit: contain; }
 .view__btn { position: absolute; display: grid; place-items: center; width: var(--btn); height: var(--btn); padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; transition: opacity 0.2s, transform 0.3s var(--ease); }
 .view__btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: square; }
 .view__btn:hover { opacity: 0.55; }

@@ -86,11 +86,32 @@
     });
   }
 
+  /* ---- Clean URLs: section links scroll without leaving #hash in the address ---- */
+  var onHome = doc.body.classList.contains("home");
+  var jump = function (id, smooth) {
+    var t = doc.getElementById(id);
+    if (t) t.scrollIntoView({ behavior: smooth && !reduce ? "smooth" : "auto", block: "start" });
+  };
+  doc.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="home#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute("href").split("#")[1];
+    e.preventDefault();
+    if (onHome) { setMenu(false); jump(id, true); return; }
+    try { sessionStorage.setItem("goto", id); } catch (x) {}
+    location.href = a.getAttribute("href").split("#")[0];
+  });
+  if (onHome) {
+    var goto = location.hash.slice(1);
+    try { goto = goto || sessionStorage.getItem("goto"); sessionStorage.removeItem("goto"); } catch (x) {}
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    if (goto) requestAnimationFrame(function () { jump(goto, false); });
+  }
+
   /* ---- Password-protected pages: decrypt in the browser ---- */
   var lock = doc.querySelector("[data-lock]");
   if (lock && window.crypto && crypto.subtle) {
     var b64 = function (t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); };
-    var KEY = "lock:" + location.pathname;
     var open = function (pw) {
       var enc = new TextEncoder();
       return crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]).then(function (base) {
@@ -101,12 +122,8 @@
       }).then(function (buf) {
         doc.querySelector("[data-lock-out]").innerHTML = new TextDecoder().decode(buf);
         lock.remove();
-        try { sessionStorage.setItem(KEY, pw); } catch (x) {}
       });
     };
-    var saved = null;
-    try { saved = sessionStorage.getItem(KEY); } catch (x) {}
-    if (saved) open(saved).catch(function () {});
     lock.addEventListener("submit", function (e) {
       e.preventDefault();
       var err = lock.querySelector("[data-lock-err]");
