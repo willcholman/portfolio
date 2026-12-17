@@ -110,11 +110,10 @@
 </main>
 
 <dialog class="view" data-view aria-label="Image viewer">
-  <div class="view__bar lab">
-    <span class="num" data-view-count></span>
-    <span class="view__nav"><button type="button" data-view-prev>Previous</button><button type="button" data-view-next>Next</button><button type="button" data-view-close>Close</button></span>
-  </div>
+  <button class="view__btn view__close" type="button" data-view-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="view__btn view__prev" type="button" data-view-prev aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
   <div class="view__stage"><img alt=""></div>
+  <button class="view__btn view__next" type="button" data-view-next aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 </dialog>
 
 <footer class="foot wrap lab">
