@@ -48,7 +48,7 @@ PROJECTS = [
     dict(
         slug="social-media", img="social-media", title="Social Media", kind="The Design Group · Agency",
         role="Marketing intern", org="The Design Group",
-        lede="Agency social for clients at The Design Group.",
+        lede="Social, blogs and SEO for 17+ agency clients.",
         did=[
             "Wrote and designed posts for client accounts, each to its own brand voice.",
             "Worked across static, carousel and motion formats.",
@@ -103,9 +103,9 @@ PROJECTS = [
 
 # A few more sentences under each project's lede.
 MORE = {
-    "sports-marketing": "Upper Deck makes trading cards and collectibles, including the NHL’s official cards. I work on the marketing that puts each release in front of collectors and fans.",
+    "sports-marketing": "Upper Deck makes trading cards and collectibles, including the NHL’s official cards. My focus is the NHL side: the marketing and fan contests that put each release in front of collectors and hockey fans.",
     "usc-esports": "As Social Media Manager for Gamecock Esports, I planned and produced the program’s content across Counter-Strike 2, Rocket League, Rainbow Six Siege, Smash Bros. and PUBG: gameday announcements, playoff graphics, player introductions and results. I used performance analytics to see which posts landed and refine the rest, which lifted viewership and engagement. The season ended with an NECC championship, which I covered from qualification through the finals. I also designed merch for the program’s store.",
-    "social-media": "As a marketing intern at The Design Group, I wrote and designed posts for client accounts across several industries, including wealth management, matching each one to its own brand voice. The work ran across static posts, carousels and motion.",
+    "social-media": "As a marketing intern at The Design Group, I worked across 17+ client accounts, including wealth management and financial services firms. For each one I handled social posts, blog writing and SEO, keeping every piece in that client’s own brand voice.",
     "merch-designs": "I created, pitched and delivered 10+ merchandise collections for Republic Records artists to sell on tour, working directly with three signed artists to carry their vision into product, plus official designs for Zumiez and City Morgue. I also ran my own clothing line end to end, from design and short-form video to the Shopify and Big Cartel storefronts: over 1M impressions, $8,000 in revenue and orders shipped to five continents.",
     "promotional-material": "Concepts and layouts for brands including Honda and Carver Insurance. The UNA-USA piece comes from the Gamecock Agency’s Effie Collegiate 2026 campaign, Making the UN Matter to Gen Z.",
     "event-posters": "Each one is built around the matchup, the fighters and the host city, the way an official poster has to sell a card weeks before fight night.",
