@@ -279,7 +279,8 @@ def build_home():
     body = f'''{chrome(pre)}
 <main id="main">
 
-  <section class="hero wrap" id="about" aria-label="About">
+  <div class="split wrap">
+  <section class="hero" id="about" aria-label="About">
     <p class="name disp" data-name aria-hidden="true">Will <b>Holman</b></p>
     <div class="about">
       <img class="about__img" src="assets/img/about/portrait.webp" alt="Portrait of Will Holman" width="1200" height="900" fetchpriority="high" decoding="async">
@@ -290,14 +291,14 @@ def build_home():
     </div>
   </section>
 
-  <section class="sec wrap" id="work" aria-labelledby="work-h">
+  <section class="sec" id="work" aria-labelledby="work-h">
     <div class="sec__head"><h2 class="lab" id="work-h">Work</h2></div>
     <div class="index">
 {chr(10).join(rows)}
     </div>
   </section>
 
-  <section class="sec wrap" id="contact" aria-labelledby="contact-h">
+  <section class="sec" id="contact" aria-labelledby="contact-h">
     <div class="sec__head"><h2 class="lab" id="contact-h">Contact</h2></div>
     <div class="contact">
       <a class="contact__mail disp" href="mailto:{EMAIL}" data-copy="{EMAIL}" data-copied="Copied">Let’s talk</a>
@@ -306,6 +307,7 @@ def build_home():
       </div>
     </div>
   </section>
+  </div>
 </main>
 
 <div class="peek" data-peek aria-hidden="true"><img alt=""></div>

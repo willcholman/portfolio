@@ -369,3 +369,33 @@ main { padding-top: var(--head); }
 .lock__btn { flex: none; padding: 0 18px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); cursor: pointer; }
 .lock__btn:hover { opacity: 0.85; }
 .lock__err { color: #b3261e; }
+
+/* ---------- Home: intro on the left, work on the right -------------------- */
+@media (min-width: 1000px) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "about work" "contact work";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(40px, 5vw, 96px);
+    min-height: calc(100svh - var(--head));
+    padding-top: clamp(20px, 4vh, 48px);
+    padding-bottom: clamp(24px, 4vh, 48px);
+  }
+  .split .hero { grid-area: about; padding: 0; }
+  .split #work { grid-area: work; padding-top: 0; }
+  .split #contact { grid-area: contact; align-self: end; padding-top: clamp(28px, 5vh, 56px); }
+
+  .split .name { font-size: clamp(3.4rem, 6.2vw, 7rem); margin-bottom: clamp(18px, 3vh, 32px); }
+  .split .about { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(16px, 1.6vw, 28px); }
+  .split .about__text h1, .split .about__text p { font-size: clamp(1rem, 1.25vw, 1.3rem); line-height: 1.24; letter-spacing: -0.02em; }
+
+  .split .index__row { padding: clamp(6px, 1vh, 12px) 0 clamp(4px, 0.6vh, 8px); }
+  .split .index__title { font-size: clamp(2rem, 3.9vw, 4.4rem); }
+  .split .index__logos img { height: clamp(18px, 1.7vw, 28px); }
+  .split .index__logos img.is-tall { height: clamp(28px, 2.6vw, 42px); }
+
+  .split .contact { padding-top: 16px; padding-bottom: 0; }
+  .split .contact__mail { font-size: clamp(2rem, 3.6vw, 4rem); }
+  .split .contact__row { margin-top: 14px; }
+}
