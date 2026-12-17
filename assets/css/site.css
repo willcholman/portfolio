@@ -98,7 +98,7 @@ body {
 
 .menu-btn {
   display: inline-flex; align-items: center; gap: 10px;
-  height: 36px; padding: 0 2px;
+  height: 44px; min-width: 44px; justify-content: flex-end; padding: 0 2px; margin-right: -2px;
 }
 .menu-btn__bars { display: grid; gap: 4px; width: 22px; }
 .menu-btn__bars i { display: block; height: 2px; background: currentColor; transition: transform 0.3s var(--ease); transform-origin: center; }
@@ -148,7 +148,9 @@ body {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px;
   padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
-.menu__foot ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.menu__foot ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.menu__foot .icon { color: inherit; }
+.menu__foot .icon:hover { text-decoration: none; }
 .menu__foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .menu__foot .clock { color: rgba(255, 255, 255, 0.6); }
 

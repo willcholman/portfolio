@@ -233,14 +233,14 @@ def head(title, desc, pre, preload_img=None, body_cls=""):
 def chrome(pre):
     home = f"{pre}home"
     projects = "".join(f'<a href="{pre}projects/{p["slug"]}">{e(p["title"])}</a>' for p in PROJECTS)
-    social = "".join(f'<li><a class="lab" href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SOCIAL)
+    social = "".join(f'<li><a class="icon" href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[n]}"/></svg></a></li>' for n, u in SOCIAL)
     return f'''<header class="top">
   <div class="top__left">
     <a class="mark" href="{home}" aria-label="Will Holman, home">Will <b>Holman</b></a>
     <time class="clock lab num" data-clock></time>
   </div>
-  <button class="menu-btn lab" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">
-    <span data-menu-label>Menu</span><span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+  <button class="menu-btn lab" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
   </button>
 </header>
 
