@@ -61,36 +61,14 @@
     }, 1100);
   });
 
-  /* ---- Work index: preview trails the pointer ---- */
-  var peek = doc.querySelector("[data-peek]");
-  if (peek && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    var img = peek.querySelector("img"), x = 0, y = 0, queued = false;
-    var place = function () { queued = false; peek.style.transform = "translate3d(" + x + "px," + y + "px,0)"; };
-    all("[data-peek-src]").forEach(function (row) {
-      row.addEventListener("pointerenter", function () {
-        img.src = row.getAttribute("data-peek-src");
-        peek.classList.add("is-on");
-      });
-      row.addEventListener("pointerleave", function () { peek.classList.remove("is-on"); });
-      row.addEventListener("pointermove", function (e) {
-        var w = peek.offsetWidth, h = peek.offsetHeight;
-        x = Math.min(e.clientX + 26, innerWidth - w - 12);
-        y = Math.max(72, Math.min(e.clientY - h * 0.35, innerHeight - h - 12));
-        if (!queued) { queued = true; requestAnimationFrame(place); }
-      }, { passive: true });
-    });
-    addEventListener("pagehide", function () { peek.classList.remove("is-on"); });
-  }
-
   /* ---- Image viewer (delegated, so unlocked content works too) ---- */
   var view = doc.querySelector("[data-view]");
   if (view && view.showModal) {
-    var shots = [], big = view.querySelector("img"), count = view.querySelector("[data-view-count]"), i = 0;
+    var shots = [], big = view.querySelector("img"), i = 0;
     var show = function (n) {
       i = (n + shots.length) % shots.length;
       big.src = shots[i].getAttribute("data-full");
       big.alt = shots[i].querySelector("img").alt;
-      count.textContent = (i + 1) + " / " + shots.length;
     };
     doc.addEventListener("click", function (e) {
       var s = e.target.closest && e.target.closest("[data-full]");
@@ -101,7 +79,7 @@
     view.querySelector("[data-view-close]").addEventListener("click", function () { view.close(); });
     view.querySelector("[data-view-prev]").addEventListener("click", function () { show(i - 1); });
     view.querySelector("[data-view-next]").addEventListener("click", function () { show(i + 1); });
-    view.querySelector(".view__stage").addEventListener("click", function (e) { if (e.target !== big) view.close(); });
+    view.addEventListener("click", function (e) { if (e.target === view || e.target.classList.contains("view__stage")) view.close(); });
     view.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") show(i - 1);
       if (e.key === "ArrowRight") show(i + 1);

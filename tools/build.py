@@ -32,6 +32,9 @@ e = html.escape
 # the visitor's browser. Without the variable set, the existing built page is kept.
 LOCKED = {"upper-deck": "UPPER_DECK_PASSWORD"}
 ARROW = '<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg>'
+CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'
+PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>'
+NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>'
 BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.5L3 6l2.5 2.5"/></svg>'
 
 # DRAFT marks copy that is waiting on real details from Will.
@@ -153,6 +156,10 @@ def gallery(p):
     return out
 
 
+# Wordmarks that read small next to the others get a little more height.
+BIG = {"usc-esports/logos/usc.webp"}
+
+
 def marks(logos):
     """Small client logos that appear at the right of a work row on hover."""
     if not logos:
@@ -163,7 +170,7 @@ def marks(logos):
             out.append(f'<span class="index__word">{e(l[1])}</span>')
         else:
             w, h = Image.open(os.path.join(IMG, l[1])).size
-            tall = ' class="is-tall"' if w / h < 1.3 else ""  # crests read small at the same height
+            tall = ' class="is-tall"' if w / h < 1.3 else (' class="is-big"' if l[1] in BIG else "")  # crests read small at the same height
             out.append(f'<img{tall} src="assets/img/{l[1]}" alt="{e(l[2])}" width="{w}" height="{h}" loading="lazy" decoding="async">')
     return f'<span class="index__logos" aria-hidden="true">{"".join(out)}</span>'
 
@@ -176,7 +183,7 @@ def logo_row(logos, pre):
             out.append(f'<span class="index__word">{e(l[1])}</span>')
             continue
         w, h = Image.open(os.path.join(IMG, l[1])).size
-        tall = ' class="is-tall"' if w / h < 1.3 else ""
+        tall = ' class="is-tall"' if w / h < 1.3 else (' class="is-big"' if l[1] in BIG else "")
         out.append(f'<img{tall} src="{pre}assets/img/{l[1]}" alt="{e(l[2])}" width="{w}" height="{h}" decoding="async">')
     return f'<div class="proj__logos">{"".join(out)}</div>' if out else ""
 
@@ -265,12 +272,10 @@ def build_home():
     for p in PROJECTS:
         if p["peek"] and p["slug"] not in LOCKED:
             src = f'assets/img/{p["img"]}/{p["peek"]}-sm.webp'
-            peek = f' data-peek-src="{src}"'
             thumb = f'<img class="index__thumb" src="{src}" alt="" loading="lazy" decoding="async" width="64" height="64">'
         else:
-            peek = ""
             thumb = '<span class="index__thumb index__thumb--blank" aria-hidden="true"></span>'
-        rows.append(f'''      <a class="index__row" href="projects/{p["slug"]}"{peek}>
+        rows.append(f'''      <a class="index__row" href="projects/{p["slug"]}">
         <span class="index__title disp">{e(p["title"])}</span>
         {marks(p["logos"])}
         {thumb}
@@ -310,7 +315,6 @@ def build_home():
   </div>
 </main>
 
-<div class="peek" data-peek aria-hidden="true"><img alt=""></div>
 {foot(pre)}'''
     write("index.html", head("Home", "Will Holman, a marketer in Southern California, currently in sports marketing at Upper Deck.", pre, body_cls="home") + body)
 
@@ -388,11 +392,10 @@ def build_project(i, p):
 </main>
 
 <dialog class="view" data-view aria-label="Image viewer">
-  <div class="view__bar lab">
-    <span class="num" data-view-count></span>
-    <span class="view__nav"><button type="button" data-view-prev>Previous</button><button type="button" data-view-next>Next</button><button type="button" data-view-close>Close</button></span>
-  </div>
+  <button class="view__btn view__close" type="button" data-view-close aria-label="Close">{CLOSE}</button>
+  <button class="view__btn view__prev" type="button" data-view-prev aria-label="Previous image">{PREV}</button>
   <div class="view__stage"><img alt=""></div>
+  <button class="view__btn view__next" type="button" data-view-next aria-label="Next image">{NEXT}</button>
 </dialog>
 {foot(pre)}'''
     desc = "Password protected." if p["slug"] in LOCKED else p["lede"]
