@@ -22,6 +22,16 @@
     addEventListener("pageshow", function (e) { if (e.persisted) setMenu(false); });
   }
 
+  /* ---- Home: show the header name once the big name scrolls away ---- */
+  var bigName = doc.querySelector("[data-name]");
+  if (bigName && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      doc.body.classList.toggle("name-off", !es[0].isIntersecting);
+    }, { rootMargin: "-56px 0px 0px 0px" }).observe(bigName);
+  } else if (doc.body.classList.contains("home")) {
+    doc.body.classList.add("name-off");
+  }
+
   /* ---- Pacific-time clock ---- */
   var clocks = all("[data-clock]");
   if (clocks.length) {

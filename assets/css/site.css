@@ -83,6 +83,14 @@ body {
 
 .mark { font-size: 17px; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
 .mark b { font-weight: 700; }
+/* Home: the big name sits at the top of the page; the header mark rises
+   into place only once that name has scrolled away. */
+.top__left { transition: opacity 0.3s var(--ease), transform 0.4s var(--ease); }
+.home:not(.name-off) .top__left { opacity: 0; transform: translateY(70%); pointer-events: none; }
+.menu-open .home .top__left { opacity: 1; transform: none; pointer-events: auto; }
+.name { font-size: clamp(3.4rem, 12.4vw, 11.5rem); font-weight: 400; line-height: 0.9; letter-spacing: -0.055em; margin-bottom: clamp(26px, 5vh, 56px); animation: fade 0.5s both; }
+.name b { font-weight: 700; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .clock { color: var(--mute); white-space: nowrap; }
 .clock:empty { display: none; }

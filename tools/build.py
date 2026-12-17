@@ -140,7 +140,7 @@ def slot(logos, pre, left=False):
     return f'<div class="{cls}" data-slot><p class="lab lab--mute">Worked with</p><div class="slot__box">{"".join(items)}</div></div>'
 
 
-def head(title, desc, pre, preload_img=None):
+def head(title, desc, pre, preload_img=None, body_cls=""):
     extra = f'\n<link rel="preload" as="image" href="{preload_img}">' if preload_img else ""
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -154,7 +154,7 @@ def head(title, desc, pre, preload_img=None):
 <link rel="stylesheet" href="{pre}assets/css/site.css">
 <script type="speculationrules">{{"prerender":[{{"where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
 </head>
-<body>
+<body{f' class="{body_cls}"' if body_cls else ""}>
 <a class="skip" href="#main">Skip to content</a>
 '''
 
@@ -225,10 +225,11 @@ def build_home():
 <main id="main">
 
   <section class="hero wrap" id="about" aria-label="About">
+    <p class="name disp" data-name aria-hidden="true">Will <b>Holman</b></p>
     <div class="about">
       <img class="about__img" src="assets/img/about/portrait.webp" alt="Portrait of Will Holman" width="1200" height="900" fetchpriority="high" decoding="async">
       <div class="about__text">
-        <h1>I’m Will Holman, a 23-year-old marketer in Southern California, currently in sports marketing at Upper Deck. I graduated from the University of South Carolina in advertising and marketing, and I love turning loose ideas into work that feels clean, intentional and true to the brand.</h1>
+        <h1><span class="sr">Will Holman. </span>Hi, I’m a 23-year-old marketer in Southern California, currently in sports marketing at Upper Deck. I graduated from the University of South Carolina in advertising and marketing, and I love turning loose ideas into work that feels clean, intentional and true to the brand.</h1>
         <p>Outside of work I’m an avid hiker, runner and mixed martial arts fan, which is where a lot of my sports work comes from.</p>
       </div>
     </div>
@@ -254,7 +255,7 @@ def build_home():
 
 <div class="peek" data-peek aria-hidden="true"><img alt=""></div>
 {foot(pre)}'''
-    write("index.html", head("Home", "Will Holman, a marketer in Southern California, currently in sports marketing at Upper Deck.", pre) + body)
+    write("index.html", head("Home", "Will Holman, a marketer in Southern California, currently in sports marketing at Upper Deck.", pre, body_cls="home") + body)
 
 
 def build_project(i, p):
