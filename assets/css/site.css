@@ -340,6 +340,10 @@ main { padding-top: var(--head); }
 /* A fixed box holds every photo, so the arrows outside it never move
    from one photo to the next, whatever the photo's size. */
 .view { --btn: 44px; --off: 12px; --boxh: calc(100dvh - 2 * var(--head)); --boxw: min(calc(100vw - 2 * (var(--btn) + var(--off) + 8px)), calc(var(--boxh) * 1.2)); }
+/* Fast clicks on the arrows count as double-clicks; never let them select
+   (and grey out) the photo. */
+.view { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.view img { -webkit-user-drag: none; }
 .view__stage { width: 100%; height: 100%; display: grid; place-items: center; }
 .view__frame { position: relative; width: var(--boxw); height: var(--boxh); display: grid; place-items: center; }
 .view__frame img { display: block; max-width: var(--boxw); max-height: var(--boxh); width: auto; height: auto; object-fit: contain; }

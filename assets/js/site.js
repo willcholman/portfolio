@@ -67,6 +67,7 @@
     var shots = [], big = view.querySelector("img"), i = 0;
     var show = function (n) {
       i = (n + shots.length) % shots.length;
+      var sel = window.getSelection && getSelection(); if (sel && sel.rangeCount) sel.removeAllRanges();
       big.src = shots[i].getAttribute("data-full");
       big.alt = shots[i].querySelector("img").alt;
     };
