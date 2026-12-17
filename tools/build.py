@@ -29,16 +29,6 @@ PROJECTS = [
         role="Sports marketing", org="Upper Deck",
         lede="Sports marketing at Upper Deck.",
         did=[],
-        blocks=[dict(
-            label="Now", name="Upper Deck",
-            text="",
-            draft=[
-                "Your title at Upper Deck, and when you started",
-                "Three to five things you have worked on: launches, campaigns, social, events, athlete or league partnerships",
-                "Any results you can share: reach, engagement, sell-through, sign-ups",
-                "Images, video or links you are allowed to show publicly",
-            ],
-        )],
         lead=[], peek=None,
         logos=[("img", "sports-marketing/logos/upper-deck.webp", "Upper Deck"), ("img", "sports-marketing/logos/nhl.webp", "NHL")],
     ),
@@ -111,6 +101,18 @@ PROJECTS = [
     ),
 ]
 
+# A few more sentences under each project's lede.
+MORE = {
+    "sports-marketing": "Upper Deck makes trading cards and collectibles, including the NHL’s official cards. I work on the marketing that puts each release in front of collectors and fans.",
+    "usc-esports": "As Social Media Manager for Gamecock Esports, I planned and produced the program’s content across Counter-Strike 2, Rocket League, Rainbow Six Siege, Smash Bros. and PUBG: gameday announcements, playoff graphics, player introductions and results. I used performance analytics to see which posts landed and refine the rest, which lifted viewership and engagement. The season ended with an NECC championship, which I covered from qualification through the finals. I also designed merch for the program’s store.",
+    "social-media": "As a marketing intern at The Design Group, I wrote and designed posts for client accounts across several industries, including wealth management, matching each one to its own brand voice. The work ran across static posts, carousels and motion.",
+    "merch-designs": "I created, pitched and delivered 10+ merchandise collections for Republic Records artists to sell on tour, working directly with three signed artists to carry their vision into product, plus official designs for Zumiez and City Morgue. I also ran my own clothing line end to end, from design and short-form video to the Shopify and Big Cartel storefronts: over 1M impressions, $8,000 in revenue and orders shipped to five continents.",
+    "promotional-material": "Concepts and layouts for brands including Honda and Carver Insurance. The UNA-USA piece comes from the Gamecock Agency’s Effie Collegiate 2026 campaign, Making the UN Matter to Gen Z.",
+    "event-posters": "Each one is built around the matchup, the fighters and the host city, the way an official poster has to sell a card weeks before fight night.",
+    "tour-posters": "Concept tour posters for artists like Yeat, Joji, The Weeknd and Takanaka, each built from the artist’s own visual language: the type, colour and imagery of their records.",
+}
+
+
 def gallery(p):
     if not p["img"]:
         return []
@@ -139,6 +141,19 @@ def marks(logos):
             tall = ' class="is-tall"' if w / h < 1.3 else ""  # crests read small at the same height
             out.append(f'<img{tall} src="assets/img/{l[1]}" alt="{e(l[2])}" width="{w}" height="{h}" loading="lazy" decoding="async">')
     return f'<span class="index__logos" aria-hidden="true">{"".join(out)}</span>'
+
+
+def logo_row(logos, pre):
+    """Every client logo at once, in a row under Role and With."""
+    out = []
+    for l in logos:
+        if l[0] == "text":
+            out.append(f'<span class="index__word">{e(l[1])}</span>')
+            continue
+        w, h = Image.open(os.path.join(IMG, l[1])).size
+        tall = ' class="is-tall"' if w / h < 1.3 else ""
+        out.append(f'<img{tall} src="{pre}assets/img/{l[1]}" alt="{e(l[2])}" width="{w}" height="{h}" decoding="async">')
+    return f'<div class="proj__logos">{"".join(out)}</div>' if out else ""
 
 
 def slot(logos, pre, left=False):
@@ -301,19 +316,19 @@ def build_project(i, p):
     body = f'''{chrome(pre)}
 <main id="main">
   <article class="proj wrap">
-    <a class="back lab" href="{pre}#work">{BACK} All work</a>
+    <a class="back" href="{pre}#work" aria-label="Back to all work">{BACK}</a>
     <h1 class="proj__title disp">{e(p["title"])}</h1>
     <div class="proj__grid">
       <div>
         <p class="proj__lede">{e(p["lede"])}</p>
-        {did}
+        {f'<p class="proj__more">{e(MORE[p["slug"]])}</p>' if p["slug"] in MORE else ""}
       </div>
       <div class="proj__side">
         <dl class="facts" style="margin-top:0">
           <div><dt class="lab">Role</dt><dd>{e(p["role"])}</dd></div>
           <div><dt class="lab">With</dt><dd>{e(p["org"])}</dd></div>
         </dl>
-        {slot(p["logos"], pre, left=True)}
+        {logo_row(p["logos"], pre)}
       </div>
     </div>
 {blocks}
