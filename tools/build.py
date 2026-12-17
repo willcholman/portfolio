@@ -40,7 +40,7 @@ PROJECTS = [
             ],
         )],
         lead=[], peek=None,
-        logos=[("text", "Upper Deck")],
+        logos=[("img", "sports-marketing/logos/upper-deck.webp", "Upper Deck"), ("img", "sports-marketing/logos/nhl.webp", "NHL")],
     ),
     dict(
         slug="usc-esports", img="usc-esports", title="USC Esports", kind="Social media management",
@@ -135,7 +135,9 @@ def marks(logos):
         if l[0] == "text":
             out.append(f'<span class="index__word">{e(l[1])}</span>')
         else:
-            out.append(f'<img src="assets/img/{l[1]}" alt="{e(l[2])}" loading="lazy" decoding="async">')
+            w, h = Image.open(os.path.join(IMG, l[1])).size
+            tall = ' class="is-tall"' if w / h < 1.3 else ""  # crests read small at the same height
+            out.append(f'<img{tall} src="assets/img/{l[1]}" alt="{e(l[2])}" width="{w}" height="{h}" loading="lazy" decoding="async">')
     return f'<span class="index__logos" aria-hidden="true">{"".join(out)}</span>'
 
 

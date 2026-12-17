@@ -229,6 +229,7 @@ main { padding-top: var(--head); }
   pointer-events: none;
 }
 .index__logos img { height: clamp(22px, 2.4vw, 34px); width: auto; max-width: clamp(70px, 8vw, 120px); object-fit: contain; }
+.index__logos img.is-tall { height: clamp(34px, 3.7vw, 54px); }
 .index__word { font-weight: 700; font-size: clamp(15px, 1.5vw, 21px); letter-spacing: -0.03em; white-space: nowrap; }
 .index__row:hover .index__logos, .index__row:focus-visible .index__logos { opacity: 1; transform: none; }
 .index__thumb { display: none; }
