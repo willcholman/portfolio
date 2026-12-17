@@ -33,7 +33,7 @@ PROJECTS = [
     dict(
         slug="upper-deck", img=None, title="Upper Deck", kind="Sports marketing",
         role="Sports marketing", org="Upper Deck",
-        lede="Marketing for Upper Deck’s NHL trading cards.",
+        lede="Marketing for Upper Deck’s sports presence.",
         old=["sports-marketing"],
         did=[],
         lead=[], peek=None,
@@ -112,8 +112,8 @@ PROJECTS = [
 # A few more sentences under each project's lede.
 MORE = {
     "upper-deck": [
-        "I work on Upper Deck’s hockey lines, where marketing means fan contests, social, print and events, built around names like Connor McDavid and Wayne Gretzky.",
-        "So far that includes My MVP, a fan contest across all 32 NHL teams that drew 5,000+ votes, plus National Hockey Card Day, NHL Global Series cards, and game-night events with the Seattle Kraken and Ottawa Senators.",
+        "I’ve produced 30+ 5x7 promo cards for autograph signings, collaborating with NHL teams across North America.",
+        "I also ran My MVP, a fan contest that named a top fan for every NHL team, then brought in 5,000+ fan votes to crown the Ultimate MVP.",
     ],
     "the-design-group": [
         "At The Design Group in Charleston, I handled digital marketing for 17+ client brands: monthly content calendars, platform-specific copy, designed and scheduled posts, blogs and SEO.",
