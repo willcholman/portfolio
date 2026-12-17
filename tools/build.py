@@ -40,7 +40,7 @@ PROJECTS = [
             ],
         )],
         lead=[], peek=None,
-        logos=[],
+        logos=[("text", "Upper Deck")],
     ),
     dict(
         slug="usc-esports", img="usc-esports", title="USC Esports", kind="Social media management",
@@ -124,6 +124,19 @@ def gallery(p):
         alt = re.sub(r"\b(lg|sm)\b", "", n.replace("-", " ")).strip()
         out.append((n, w, h, alt))
     return out
+
+
+def marks(logos):
+    """Small client logos that appear at the right of a work row on hover."""
+    if not logos:
+        return ""
+    out = []
+    for l in logos:
+        if l[0] == "text":
+            out.append(f'<span class="index__word">{e(l[1])}</span>')
+        else:
+            out.append(f'<img src="assets/img/{l[1]}" alt="{e(l[2])}" loading="lazy" decoding="async">')
+    return f'<span class="index__logos" aria-hidden="true">{"".join(out)}</span>'
 
 
 def slot(logos, pre, left=False):
@@ -217,7 +230,7 @@ def build_home():
             thumb = '<span class="index__thumb index__thumb--blank" aria-hidden="true"></span>'
         rows.append(f'''      <a class="index__row" href="projects/{p["slug"]}"{peek}>
         <span class="index__title disp">{e(p["title"])}</span>
-        <span class="index__meta lab lab--mute">{e(p["kind"])}</span>
+        {marks(p["logos"])}
         {thumb}
       </a>''')
     social = "".join(f'<li><a class="lab link" href="{u}" target="_blank" rel="noopener">{n} {ARROW}</a></li>' for n, u in SOCIAL)
