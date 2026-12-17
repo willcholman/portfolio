@@ -402,10 +402,14 @@ def build_project(i, p):
 </main>
 
 <dialog class="view" data-view aria-label="Image viewer">
-  <button class="view__btn view__close" type="button" data-view-close aria-label="Close">{CLOSE}</button>
-  <button class="view__btn view__prev" type="button" data-view-prev aria-label="Previous image">{PREV}</button>
-  <div class="view__stage"><img alt=""></div>
-  <button class="view__btn view__next" type="button" data-view-next aria-label="Next image">{NEXT}</button>
+  <div class="view__stage">
+    <div class="view__frame">
+      <img alt="">
+      <button class="view__btn view__close" type="button" data-view-close aria-label="Close">{CLOSE}</button>
+      <button class="view__btn view__prev" type="button" data-view-prev aria-label="Previous image">{PREV}</button>
+      <button class="view__btn view__next" type="button" data-view-next aria-label="Next image">{NEXT}</button>
+    </div>
+  </div>
 </dialog>
 {foot(pre)}'''
     desc = "Password protected." if p["slug"] in LOCKED else p["lede"]
