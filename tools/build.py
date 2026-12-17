@@ -26,16 +26,16 @@ BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.
 PROJECTS = [
     dict(
         slug="sports-marketing", img=None, title="Sports Marketing", kind="Upper Deck",
-        role="Sports marketing", org="Upper Deck",
-        lede="Sports marketing at Upper Deck.",
+        role="Sports marketing, NHL", org="Upper Deck",
+        lede="NHL fan contests, social and print at Upper Deck.",
         did=[],
         lead=[], peek=None,
         logos=[("img", "sports-marketing/logos/upper-deck.webp", "Upper Deck"), ("img", "sports-marketing/logos/nhl.webp", "NHL")],
     ),
     dict(
         slug="usc-esports", img="usc-esports", title="USC Esports", kind="Social media management",
-        role="Social Media Manager", org="Gamecock Esports, University of South Carolina",
-        lede="Social for USC’s esports program, through an NECC title.",
+        role="Digital Marketing Manager", org="Gamecock Esports, University of South Carolina",
+        lede="Social and graphics for USC’s esports program.",
         did=[
             "Planned and produced gameday, playoff and results content across Counter-Strike 2, Rocket League, Rainbow Six, Smash Bros. and PUBG.",
             "Used performance analytics to refine what got posted, lifting viewership and engagement.",
@@ -47,7 +47,7 @@ PROJECTS = [
     ),
     dict(
         slug="social-media", img="social-media", title="Social Media", kind="The Design Group · Agency",
-        role="Marketing intern", org="The Design Group",
+        role="Digital marketing", org="The Design Group",
         lede="Social, blogs and SEO for 17+ agency clients.",
         did=[
             "Wrote and designed posts for client accounts, each to its own brand voice.",
@@ -103,13 +103,26 @@ PROJECTS = [
 
 # A few more sentences under each project's lede.
 MORE = {
-    "sports-marketing": "Upper Deck makes trading cards and collectibles, including the NHL’s official cards. My focus is the NHL side: the marketing and fan contests that put each release in front of collectors and hockey fans.",
-    "usc-esports": "As Social Media Manager for Gamecock Esports, I planned and produced the program’s content across Counter-Strike 2, Rocket League, Rainbow Six Siege, Smash Bros. and PUBG: gameday announcements, playoff graphics, player introductions and results. I used performance analytics to see which posts landed and refine the rest, which lifted viewership and engagement. The season ended with an NECC championship, which I covered from qualification through the finals. I also designed merch for the program’s store.",
-    "social-media": "As a marketing intern at The Design Group, I worked across 17+ client accounts, including wealth management and financial services firms. For each one I handled social posts, blog writing and SEO, keeping every piece in that client’s own brand voice.",
-    "merch-designs": "I created, pitched and delivered 10+ merchandise collections for Republic Records artists to sell on tour, working directly with three signed artists to carry their vision into product, plus official designs for Zumiez and City Morgue. I also ran my own clothing line end to end, from design and short-form video to the Shopify and Big Cartel storefronts: over 1M impressions, $8,000 in revenue and orders shipped to five continents.",
-    "promotional-material": "Concepts and layouts for brands including Honda and Carver Insurance. The UNA-USA piece comes from the Gamecock Agency’s Effie Collegiate 2026 campaign, Making the UN Matter to Gen Z.",
-    "event-posters": "Each one is built around the matchup, the fighters and the host city, the way an official poster has to sell a card weeks before fight night.",
-    "tour-posters": "Concept tour posters for artists like Yeat, Joji, The Weeknd and Takanaka, each built from the artist’s own visual language: the type, colour and imagery of their records.",
+    "sports-marketing": [
+        "I work on the NHL side of Upper Deck’s trading-card business: fan contests, social, print and event materials for the hockey lines.",
+        "I ran My MVP, a fan contest that named a top fan for each of the 32 NHL teams, then put them to an Ultimate MVP vote. I wrote the briefs, worked with designers on the social graphics and ads, managed the outside contest hosts, and worked with prepress on a custom trading card for every winner. It drew 1,500+ entrants and 5,000+ votes.",
+        "I also help lead the planning and creative direction for National Hockey Card Day, built an expo campaign where collectors traded wrappers for vouchers, act as the go-between for the NHL and our graphics team on NHL Global Series cards, and produced 30+ promo cards for NHL and CHL autograph signings.",
+    ],
+    "usc-esports": [
+        "As Digital Marketing Manager for Gamecock Esports, I ran the program’s social media and graphics from August 2025 to May 2026: live match-day coverage, stream and result announcements, and club events across every team and title.",
+        "I worked with players on each roster so posts fit each game’s community, answered fans and prospective members, and adjusted content based on performance data, lifting average engagement by 300%.",
+    ],
+    "social-media": [
+        "At The Design Group in Charleston, I handled digital marketing for 17+ client brands: monthly content calendars, platform-specific copy, designed and scheduled posts, blogs and SEO.",
+        "I also managed comments and inboxes in each brand’s voice, updated client websites in WordPress, wrote email and ad copy, and used Google Analytics reports to sharpen each content plan.",
+    ],
+    "merch-designs": [
+        "I created, pitched and delivered 10+ merch collections for Republic Records artists to sell on tour, and had a shirt design stocked at Zumiez.",
+        "From 2019 to 2023 I also ran my own clothing line end to end, from design and short-form video to the Shopify and Big Cartel storefronts: 750+ orders shipped to five continents, 1M+ impressions and $8,000 in revenue.",
+    ],
+    "promotional-material": ["Concepts and layouts for brands including Honda and Carver Insurance. The UNA-USA piece comes from the Gamecock Agency’s Effie Collegiate 2026 campaign, Making the UN Matter to Gen Z."],
+    "event-posters": ["Each one is built around the matchup, the fighters and the host city, the way an official poster has to sell a card weeks before fight night."],
+    "tour-posters": ["Concept tour posters for artists like Yeat, Joji, The Weeknd and Takanaka, each built from the artist’s own visual language: the type, colour and imagery of their records."],
 }
 
 
@@ -321,7 +334,7 @@ def build_project(i, p):
     <div class="proj__grid">
       <div>
         <p class="proj__lede">{e(p["lede"])}</p>
-        {f'<p class="proj__more">{e(MORE[p["slug"]])}</p>' if p["slug"] in MORE else ""}
+        {"".join(f'<p class="proj__more">{e(t)}</p>' for t in MORE.get(p["slug"], []))}
       </div>
       <div class="proj__side">
         <dl class="facts" style="margin-top:0">
