@@ -7,7 +7,7 @@ All copy lives in this file. Galleries are read from assets/img/<slug>/, so
 adding artwork is: drop the file in, run tools/optimize_images.py, run this.
 No dependencies beyond Python 3 and Pillow (for image dimensions).
 """
-import html, os, re
+import base64, html, os, re, secrets
 from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -25,6 +25,12 @@ SOCIAL = [
     ("GitHub", "https://github.com/willcholman"),
 ]
 e = html.escape
+
+# Pages behind a password. The password is never stored here: it comes from the
+# environment at build time (e.g. UPPER_DECK_PASSWORD=... python3 tools/build.py).
+# The page's content is encrypted with it (PBKDF2 + AES-GCM) and only decrypted in
+# the visitor's browser. Without the variable set, the existing built page is kept.
+LOCKED = {"upper-deck": "UPPER_DECK_PASSWORD"}
 ARROW = '<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg>'
 BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.5L3 6l2.5 2.5"/></svg>'
 
@@ -257,7 +263,7 @@ def build_home():
     pre = ""
     rows = []
     for p in PROJECTS:
-        if p["peek"]:
+        if p["peek"] and p["slug"] not in LOCKED:
             src = f'assets/img/{p["img"]}/{p["peek"]}-sm.webp'
             peek = f' data-peek-src="{src}"'
             thumb = f'<img class="index__thumb" src="{src}" alt="" loading="lazy" decoding="async" width="64" height="64">'
@@ -347,12 +353,7 @@ def build_project(i, p):
       </div>
     </section>
 '''
-    body = f'''{chrome(pre)}
-<main id="main">
-  <article class="proj wrap">
-    <a class="back" href="{pre}#work" aria-label="Back to all work">{BACK}</a>
-    <h1 class="proj__title disp">{e(p["title"])}</h1>
-    <div class="proj__grid">
+    inner = f'''    <div class="proj__grid">
       <div>
         <p class="proj__lede">{e(p["lede"])}</p>
         {"".join(f'<p class="proj__more">{e(t)}</p>' for t in MORE.get(p["slug"], []))}
@@ -366,7 +367,21 @@ def build_project(i, p):
       </div>
     </div>
 {blocks}
-{gal}
+{gal}'''
+    if p["slug"] in LOCKED:
+        pw = os.environ.get(LOCKED[p["slug"]])
+        if not pw:
+            print(f'  projects/{p["slug"]}.html  kept (set {LOCKED[p["slug"]]} to rebuild it)')
+            for old in p.get("old", []):
+                redirect(f"projects/{old}.html", p["slug"])
+            return
+        inner = locked(inner, pw)
+    body = f'''{chrome(pre)}
+<main id="main">
+  <article class="proj wrap">
+    <a class="back" href="{pre}#work" aria-label="Back to all work">{BACK}</a>
+    <h1 class="proj__title disp">{e(p["title"])}</h1>
+{inner}
   </article>
 </main>
 
@@ -378,9 +393,33 @@ def build_project(i, p):
   <div class="view__stage"><img alt=""></div>
 </dialog>
 {foot(pre)}'''
-    write(f'projects/{p["slug"]}.html', head(p["title"], p["lede"], pre) + body)
+    desc = "Password protected." if p["slug"] in LOCKED else p["lede"]
+    page = head(p["title"], desc, pre) + body
+    if p["slug"] in LOCKED:
+        page = page.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"', 1)
+    write(f'projects/{p["slug"]}.html', page)
     for old in p.get("old", []):
         redirect(f"projects/{old}.html", p["slug"])
+
+
+def locked(inner, pw):
+    """Encrypt a block of HTML so it only appears after the password is entered."""
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
+    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=250000).derive(pw.encode())
+    ct = AESGCM(key).encrypt(iv, inner.encode(), None)
+    b = lambda x: base64.b64encode(x).decode()
+    return f'''    <form class="lock" data-lock data-salt="{b(salt)}" data-iv="{b(iv)}" data-ct="{b(ct)}">
+      <p class="lab lab--mute">Password protected</p>
+      <div class="lock__row">
+        <input class="lock__input" type="password" name="pw" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+        <button class="lock__btn lab" type="submit">Unlock</button>
+      </div>
+      <p class="lock__err lab" data-lock-err hidden>That password didn’t work.</p>
+    </form>
+    <div data-lock-out></div>'''
 
 
 def redirect(path, to):

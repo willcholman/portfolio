@@ -360,3 +360,12 @@ main { padding-top: var(--head); }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; transition-duration: 0.001ms !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* ---------- Password-protected page -------------------------------------- */
+.lock { margin-top: clamp(26px, 5vh, 56px); max-width: 420px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.lock__row { display: flex; gap: 8px; }
+.lock__input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 11px 14px; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); }
+.lock__input:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lock__btn { flex: none; padding: 0 18px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); cursor: pointer; }
+.lock__btn:hover { opacity: 0.85; }
+.lock__err { color: #b3261e; }

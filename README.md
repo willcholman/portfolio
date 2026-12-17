@@ -36,6 +36,18 @@ generated HTML by hand.
 Anything marked `DRAFT` in `build.py` renders with a visible marker on the
 page. Search for it before publishing.
 
+### Password-protected pages
+
+Pages listed in `LOCKED` in `build.py` (currently Upper Deck) are encrypted at
+build time and unlocked in the visitor's browser. The password is never saved
+in the repo; pass it when building:
+
+    UPPER_DECK_PASSWORD=... python3 tools/build.py
+
+Without it, the build leaves the existing locked page untouched. This keeps
+casual visitors out, but the page's images are still public files in this
+repository, so don't rely on it for anything truly confidential.
+
 ## Adding artwork
 
 1. Put the full-size file in `assets/img/<collection>/` named `<name>-lg.jpg`

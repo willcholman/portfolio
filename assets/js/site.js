@@ -82,17 +82,22 @@
     addEventListener("pagehide", function () { peek.classList.remove("is-on"); });
   }
 
-  /* ---- Image viewer ---- */
+  /* ---- Image viewer (delegated, so unlocked content works too) ---- */
   var view = doc.querySelector("[data-view]");
   if (view && view.showModal) {
-    var shots = all("[data-full]"), big = view.querySelector("img"), count = view.querySelector("[data-view-count]"), i = 0;
+    var shots = [], big = view.querySelector("img"), count = view.querySelector("[data-view-count]"), i = 0;
     var show = function (n) {
       i = (n + shots.length) % shots.length;
       big.src = shots[i].getAttribute("data-full");
       big.alt = shots[i].querySelector("img").alt;
       count.textContent = (i + 1) + " / " + shots.length;
     };
-    shots.forEach(function (s, n) { s.addEventListener("click", function () { show(n); view.showModal(); }); });
+    doc.addEventListener("click", function (e) {
+      var s = e.target.closest && e.target.closest("[data-full]");
+      if (!s) return;
+      shots = all("[data-full]");
+      show(shots.indexOf(s)); view.showModal();
+    });
     view.querySelector("[data-view-close]").addEventListener("click", function () { view.close(); });
     view.querySelector("[data-view-prev]").addEventListener("click", function () { show(i - 1); });
     view.querySelector("[data-view-next]").addEventListener("click", function () { show(i + 1); });
@@ -100,6 +105,35 @@
     view.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") show(i - 1);
       if (e.key === "ArrowRight") show(i + 1);
+    });
+  }
+
+  /* ---- Password-protected pages: decrypt in the browser ---- */
+  var lock = doc.querySelector("[data-lock]");
+  if (lock && window.crypto && crypto.subtle) {
+    var b64 = function (t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); };
+    var KEY = "lock:" + location.pathname;
+    var open = function (pw) {
+      var enc = new TextEncoder();
+      return crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(lock.dataset.salt), iterations: 250000, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      }).then(function (key) {
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(lock.dataset.iv) }, key, b64(lock.dataset.ct));
+      }).then(function (buf) {
+        doc.querySelector("[data-lock-out]").innerHTML = new TextDecoder().decode(buf);
+        lock.remove();
+        try { sessionStorage.setItem(KEY, pw); } catch (x) {}
+      });
+    };
+    var saved = null;
+    try { saved = sessionStorage.getItem(KEY); } catch (x) {}
+    if (saved) open(saved).catch(function () {});
+    lock.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = lock.querySelector("[data-lock-err]");
+      err.hidden = true;
+      open(lock.elements.pw.value).catch(function () { err.hidden = false; lock.elements.pw.select(); });
     });
   }
 
