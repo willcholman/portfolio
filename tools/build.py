@@ -25,12 +25,25 @@ BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.
 # DRAFT marks copy that is waiting on real details from Will.
 PROJECTS = [
     dict(
-        slug="sports-marketing", img=None, title="Sports Marketing", kind="Upper Deck",
-        role="Sports marketing, NHL", org="Upper Deck",
-        lede="NHL fan contests, social and print at Upper Deck.",
+        slug="upper-deck", img=None, title="Upper Deck", kind="Sports marketing",
+        role="Sports marketing", org="Upper Deck",
+        lede="Marketing for Upper Deck’s NHL trading cards.",
+        old=["sports-marketing"],
         did=[],
         lead=[], peek=None,
         logos=[("img", "sports-marketing/logos/upper-deck.webp", "Upper Deck"), ("img", "sports-marketing/logos/nhl.webp", "NHL")],
+    ),
+    dict(
+        slug="the-design-group", img="social-media", title="The Design Group", kind="Digital marketing", old=["social-media"],
+        role="Digital marketing", org="The Design Group",
+        lede="Social, blogs and SEO for 17+ agency clients.",
+        did=[
+            "Wrote and designed posts for client accounts, each to its own brand voice.",
+            "Worked across static, carousel and motion formats.",
+        ],
+        lead=["illumis-1", "tdg-1", "rcm-3", "greener-2", "coggin-2", "seabrook-1"],
+        peek="illumis-1",
+        logos=[("img", "social-media/logos/tdg.webp", "The Design Group")],
     ),
     dict(
         slug="usc-esports", img="usc-esports", title="USC Esports", kind="Social media management",
@@ -46,21 +59,9 @@ PROJECTS = [
         logos=[("img", "usc-esports/logos/gamecock-esports.webp", "Gamecock Esports"), ("img", "usc-esports/logos/usc.webp", "University of South Carolina")],
     ),
     dict(
-        slug="social-media", img="social-media", title="Social Media", kind="The Design Group · Agency",
-        role="Digital marketing", org="The Design Group",
-        lede="Social, blogs and SEO for 17+ agency clients.",
-        did=[
-            "Wrote and designed posts for client accounts, each to its own brand voice.",
-            "Worked across static, carousel and motion formats.",
-        ],
-        lead=["illumis-1", "tdg-1", "rcm-3", "greener-2", "coggin-2", "seabrook-1"],
-        peek="illumis-1",
-        logos=[("img", "social-media/logos/tdg.webp", "The Design Group")],
-    ),
-    dict(
         slug="merch-designs", img="merch-designs", title="Merch", kind="Music · Retail · Own label", cut=True,
-        role="Designer, founder", org="Freelance",
-        lede="100+ designs for artists, retailers and my own label.",
+        role="Designer", org="Freelance",
+        lede="100+ designs for artists and retailers.",
         did=[
             "Created, pitched and delivered 10+ merchandise collections for Republic Records artists to sell on tour.",
             "Worked directly with three signed artists to carry their vision into product.",
@@ -73,10 +74,11 @@ PROJECTS = [
     ),
     dict(
         slug="promotional-material", img="promotional-material", title="Campaigns", kind="Print · Out-of-home · Direct mail",
-        role="Design, campaign development", org="Agency and coursework",
-        lede="Print, out-of-home and direct mail.",
+        role="Design, campaign development", org="University of South Carolina coursework",
+        lede="Campaigns from my advertising classes.",
         did=[],
-        lead=["honda-3", "honda-1", "honda-2", "engage", "unausa", "carver-insurance-1"],
+        lead=["honda-3", "honda-1", "honda-2", "carver-insurance-1", "carver-insurance-2", "carver-insurance-2-2", "engage", "engage-2", "pt-1", "pt-2", "unausa"],
+        groups=[("Honda", "honda"), ("Carver Insurance", "carver-insurance"), ("Engage", "engage"), ("Carolina Physical Therapy", "pt-"), ("UNA-USA", "unausa")],
         peek="honda-3",
         logos=[],
     ),
@@ -103,24 +105,20 @@ PROJECTS = [
 
 # A few more sentences under each project's lede.
 MORE = {
-    "sports-marketing": [
-        "I work on the NHL side of Upper Deck’s trading-card business: fan contests, social, print and event materials for the hockey lines.",
-        "I ran My MVP, a fan contest that named a top fan for each of the 32 NHL teams, then put them to an Ultimate MVP vote. I wrote the briefs, worked with designers on the social graphics and ads, managed the outside contest hosts, and worked with prepress on a custom trading card for every winner. It drew 1,500+ entrants and 5,000+ votes.",
-        "I also help lead the planning and creative direction for National Hockey Card Day, built an expo campaign where collectors traded wrappers for vouchers, act as the go-between for the NHL and our graphics team on NHL Global Series cards, and produced 30+ promo cards for NHL and CHL autograph signings.",
+    "upper-deck": [
+        "I work on Upper Deck’s hockey lines, where marketing means fan contests, social, print and events, built around names like Connor McDavid and Wayne Gretzky.",
+        "So far that includes My MVP, a fan contest across all 32 NHL teams that drew 5,000+ votes, plus National Hockey Card Day, NHL Global Series cards, and game-night events with the Seattle Kraken and Ottawa Senators.",
     ],
-    "usc-esports": [
-        "As Digital Marketing Manager for Gamecock Esports, I ran the program’s social media and graphics from August 2025 to May 2026: live match-day coverage, stream and result announcements, and club events across every team and title.",
-        "I worked with players on each roster so posts fit each game’s community, answered fans and prospective members, and adjusted content based on performance data, lifting average engagement by 300%.",
-    ],
-    "social-media": [
+    "the-design-group": [
         "At The Design Group in Charleston, I handled digital marketing for 17+ client brands: monthly content calendars, platform-specific copy, designed and scheduled posts, blogs and SEO.",
         "I also managed comments and inboxes in each brand’s voice, updated client websites in WordPress, wrote email and ad copy, and used Google Analytics reports to sharpen each content plan.",
     ],
-    "merch-designs": [
-        "I created, pitched and delivered 10+ merch collections for Republic Records artists to sell on tour, and had a shirt design stocked at Zumiez.",
-        "From 2019 to 2023 I also ran my own clothing line end to end, from design and short-form video to the Shopify and Big Cartel storefronts: 750+ orders shipped to five continents, 1M+ impressions and $8,000 in revenue.",
+    "usc-esports": [
+        "As Digital Marketing Manager for Gamecock Esports, I designed the graphics and ran social for all eight games the club competes in, from match-day coverage to results and club events.",
+        "Over the 2025–26 season, I lifted the program’s average social media engagement by 300%.",
     ],
-    "promotional-material": ["Concepts and layouts for brands including Honda and Carver Insurance. The UNA-USA piece comes from the Gamecock Agency’s Effie Collegiate 2026 campaign, Making the UN Matter to Gen Z."],
+    "merch-designs": ["7+ years of freelance merch, working with Republic Records artists and Zumiez."],
+    "promotional-material": ["Print, out-of-home and direct mail campaigns built in advertising classes at the University of South Carolina, for Honda, Carver Insurance, Engage, Carolina Physical Therapy and UNA-USA."],
     "event-posters": ["Each one is built around the matchup, the fighters and the host city, the way an official poster has to sell a card weeks before fight night."],
     "tour-posters": ["Concept tour posters for artists like Yeat, Joji, The Weeknd and Takanaka, each built from the artist’s own visual language: the type, colour and imagery of their records."],
 }
@@ -326,6 +324,21 @@ def build_project(i, p):
       </div>
     </section>
 ''' if g else ""
+    if p.get("groups"):
+        gal = ""
+        for label, prefix in p["groups"]:
+            items = "\n".join(
+                f'''      <button class="gal__item" type="button" data-full="{pre}assets/img/{p["img"]}/{n}-lg.webp" aria-label="View larger: {e(alt)}">
+        <img src="{pre}assets/img/{p["img"]}/{n}-sm.webp" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">
+      </button>''' for (n, w, h, alt) in g if n.startswith(prefix))
+            gal += f'''
+    <section class="block block--group">
+      <div class="block__head"><h2 class="lab">{e(label)}</h2></div>
+      <div class="gal">
+{items}
+      </div>
+    </section>
+'''
     body = f'''{chrome(pre)}
 <main id="main">
   <article class="proj wrap">

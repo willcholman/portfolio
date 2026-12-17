@@ -313,6 +313,8 @@ main { padding-top: var(--head); }
 .did li::before { content: "—"; color: var(--mute); }
 
 .block { margin-top: clamp(48px, 9vh, 104px); }
+.block--group { margin-top: clamp(40px, 7vh, 80px); }
+.block--group .gal { margin-top: 16px; }
 .block__head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
 .block__name { font-size: clamp(2rem, 5vw, 4.4rem); margin-top: clamp(16px, 3vh, 28px); }
 .block__text { margin-top: 14px; max-width: 44em; font-size: clamp(1.02rem, 1.4vw, 1.2rem); line-height: 1.4; }
