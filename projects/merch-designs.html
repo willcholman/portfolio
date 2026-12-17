@@ -1,161 +1,119 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Merch Designs</title>
-<meta name="description" content="I’ve created over 100 designs for clients in the past few years—here are some of my favorites.">
-<meta name="theme-color" content="#000000">
+<title>Merch</title>
+<meta name="description" content="100+ designs for artists and retailers.">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/css/site.css">
-<script>
-  (function () {
-    try {
-      var t = localStorage.getItem('wh-theme');
-      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
-    } catch (e) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-  })();
-</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
-<body class="no-js" data-page="projects">
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="header">
-  <div class="header__inner">
-    <div class="header__brand">
-      <a class="logo" href="../" aria-label="Will Holman — home"><span>W</span><span>H</span></a>
-      <time class="clock" data-clock></time>
-    </div>
-    <nav class="nav" aria-label="Primary">
-      <a class="nav__link" data-section="projects" href="../">Projects<svg class="nav__arrow arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg></a>
-      <a class="nav__link" data-section="about" href="../about">About<svg class="nav__arrow arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg></a>
-      <a class="nav__link" data-section="contact" href="../contact">Contact<svg class="nav__arrow arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg></a>
-      <button class="toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">
-        <span class="toggle__knob" aria-hidden="true"></span>
-        <span class="toggle__icon toggle__icon--sun" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg>
-        </span>
-        <span class="toggle__icon toggle__icon--moon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 14.9A8.6 8.6 0 0 1 9.1 3.6a8.6 8.6 0 1 0 11.3 11.3Z"/></svg>
-        </span>
-      </button>
-    </nav>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top__left">
+    <a class="mark" href="../" aria-label="Will Holman, home">Will <b>Holman</b></a>
+    <time class="clock lab num" data-clock></time>
   </div>
+  <button class="menu-btn lab" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">
+    <span data-menu-label>Menu</span><span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+  </button>
 </header>
 
-<main class="main" id="main">
-  <div class="shell">
-
-    <div class="page-head page-head--split">
-      <div class="page-head__main">
-        <a class="back-link" href="../" aria-label="Back to projects">
-          <span class="back-link__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4L7 12l8 8"/></svg>
-          </span>
-        </a>
-        <h1 class="page-head__title">Merch Designs</h1>
-        <p class="page-head__sub">I’ve created over 100 designs for clients in the past few years—here are some of my favorites.</p>
-      </div>
-      <div class="logo-loop" data-logo-loop>
-          <img class="logo-loop__item is-active" src="../assets/img/merch-designs/logos/zumiez.png" alt="zumiez logo" decoding="async">
-          <img class="logo-loop__item" src="../assets/img/merch-designs/logos/city-morgue.png" alt="city morgue logo" decoding="async">
-          <img class="logo-loop__item" src="../assets/img/merch-designs/logos/atl.png" alt="atl logo" decoding="async">
-          <img class="logo-loop__item" src="../assets/img/merch-designs/logos/republic-records.png" alt="republic records logo" decoding="async">
-      </div>
+<nav class="menu" id="menu" data-menu aria-label="Site">
+  <div class="menu__body">
+    <ul class="menu__main disp">
+      <li><a href="../#work">Work</a></li>
+      <li><a href="../#about">About</a></li>
+      <li><a href="../#contact">Contact</a></li>
+    </ul>
+    <div class="menu__side">
+      <p class="lab lab--mute">Projects</p>
+      <a href="../projects/upper-deck">Upper Deck</a><a href="../projects/the-design-group">The Design Group</a><a href="../projects/usc-esports">USC Esports</a><a href="../projects/merch-designs">Merch</a><a href="../projects/promotional-material">Campaigns</a><a href="../projects/event-posters">Event Posters</a><a href="../projects/tour-posters">Tour Posters</a>
     </div>
-
-    <div class="grid grid--cutout">
-        <figure class="grid__item" data-span="7">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — design for zillakami — view larger">
-            <img src="../assets/img/merch-designs/design-for-zillakami-lg.png" width="900" height="900" alt="Merch Designs — design for zillakami" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="grid__item" data-span="5">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — design for klean up krew racing — view larger">
-            <img src="../assets/img/merch-designs/design-for-klean-up-krew-racing-lg.png" width="900" height="900" alt="Merch Designs — design for klean up krew racing" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="grid__item" data-span="5">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — design for sosmula nyc — view larger">
-            <img src="../assets/img/merch-designs/design-for-sosmula-nyc-lg.png" width="900" height="900" alt="Merch Designs — design for sosmula nyc" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="grid__item" data-span="7">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — design for kamaara villains — view larger">
-            <img src="../assets/img/merch-designs/design-for-kamaara-villains-lg.png" width="900" height="900" alt="Merch Designs — design for kamaara villains" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="grid__item" data-span="4">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — official design for city morgue band — view larger">
-            <img src="../assets/img/merch-designs/official-design-for-city-morgue-band-lg.png" width="900" height="900" alt="Merch Designs — official design for city morgue band" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="grid__item" data-span="4">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — official design for zumiez dog years — view larger">
-            <img src="../assets/img/merch-designs/official-design-for-zumiez-dog-years-lg.png" width="900" height="900" alt="Merch Designs — official design for zumiez dog years" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="grid__item" data-span="4">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — design for armoury dark — view larger">
-            <img src="../assets/img/merch-designs/design-for-armoury-dark-lg.png" width="900" height="900" alt="Merch Designs — design for armoury dark" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="grid__item" data-span="6">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — design for kamaara — view larger">
-            <img src="../assets/img/merch-designs/design-for-kamaara-lg.png" width="900" height="900" alt="Merch Designs — design for kamaara" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="grid__item" data-span="6">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — design for kamaara promise — view larger">
-            <img src="../assets/img/merch-designs/design-for-kamaara-promise-lg.png" width="900" height="900" alt="Merch Designs — design for kamaara promise" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="grid__item" data-span="8">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — design for sosmula — view larger">
-            <img src="../assets/img/merch-designs/design-for-sosmula-lg.png" width="900" height="900" alt="Merch Designs — design for sosmula" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="grid__item" data-span="4">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — design for sosmula knigh — view larger">
-            <img src="../assets/img/merch-designs/design-for-sosmula-knigh-lg.png" width="900" height="900" alt="Merch Designs — design for sosmula knigh" loading="lazy" decoding="async">
-          </button>
-        </figure>
-        <figure class="grid__item" data-span="4">
-          <button class="grid__zoom" type="button" data-zoom aria-label="Merch Designs — design for sosmula youth t — view larger">
-            <img src="../assets/img/merch-designs/design-for-sosmula-youth-t-lg.png" width="900" height="900" alt="Merch Designs — design for sosmula youth t" loading="lazy" decoding="async">
-          </button>
-        </figure>
-    </div>
-
-    <nav class="project-nav" aria-label="Projects">
-      <div class="project-nav__prev">
-        <p class="project-nav__label">Previous</p>
-        <a class="project-nav__link" href="promotional-material">Promotional Material</a>
-      </div>
-      <div>
-        <p class="project-nav__label">Next</p>
-        <a class="project-nav__link" href="sports-posters">Sports Posters</a>
-      </div>
-    </nav>
-
   </div>
+  <div class="menu__foot">
+    <ul><li><a class="lab" href="mailto:willcholman@gmail.com" data-copy="willcholman@gmail.com">willcholman@gmail.com</a></li><li><a class="lab" href="https://www.linkedin.com/in/willcholman/" target="_blank" rel="noopener">LinkedIn</a></li><li><a class="lab" href="https://www.instagram.com/willcholman" target="_blank" rel="noopener">Instagram</a></li><li><a class="lab" href="https://github.com/willcholman" target="_blank" rel="noopener">GitHub</a></li></ul>
+    <time class="clock lab num" data-clock></time>
+  </div>
+</nav>
 
-  <footer class="footer shell">
-    <p>&copy;&#65038; 2026 Will Holman</p>
-    <nav class="footer__social" aria-label="Social">
-      <a href="https://www.linkedin.com/in/willcholman/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://www.instagram.com/willcholman" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://github.com/willcholman" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="mailto:willcholman@gmail.com">Email</a>
-    </nav>
-  </footer>
+<main id="main">
+  <article class="proj wrap">
+    <a class="back" href="../#work" aria-label="Back to all work"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.5L3 6l2.5 2.5"/></svg></a>
+    <h1 class="proj__title disp">Merch</h1>
+    <div class="proj__grid">
+      <div>
+        <p class="proj__lede">100+ designs for artists and retailers.</p>
+        <p class="proj__more">7+ years of freelance merch, working with Republic Records artists and Zumiez.</p>
+      </div>
+      <div class="proj__side">
+        <dl class="facts" style="margin-top:0">
+          <div><dt class="lab">Role</dt><dd>Designer</dd></div>
+          <div><dt class="lab">With</dt><dd>Freelance</dd></div>
+        </dl>
+        <div class="proj__logos"><img src="../assets/img/merch-designs/logos/zumiez.webp" alt="Zumiez" width="600" height="121" decoding="async"><img src="../assets/img/merch-designs/logos/city-morgue.webp" alt="City Morgue" width="600" height="423" decoding="async"><img src="../assets/img/merch-designs/logos/atl.webp" alt="Atlantic Records" width="600" height="382" decoding="async"><img src="../assets/img/merch-designs/logos/republic-records.webp" alt="Republic Records" width="600" height="343" decoding="async"></div>
+      </div>
+    </div>
+
+
+    <section class="block">
+      <div class="gal gal--cut">
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/official-design-for-zumiez-dog-years-lg.webp" aria-label="View larger: official design for zumiez dog years">
+        <img src="../assets/img/merch-designs/official-design-for-zumiez-dog-years-sm.webp" alt="official design for zumiez dog years" width="720" height="720" loading="eager" decoding="async">
+      </button>
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/official-design-for-city-morgue-band-lg.webp" aria-label="View larger: official design for city morgue band">
+        <img src="../assets/img/merch-designs/official-design-for-city-morgue-band-sm.webp" alt="official design for city morgue band" width="720" height="720" loading="eager" decoding="async">
+      </button>
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/design-for-zillakami-lg.webp" aria-label="View larger: design for zillakami">
+        <img src="../assets/img/merch-designs/design-for-zillakami-sm.webp" alt="design for zillakami" width="720" height="720" loading="eager" decoding="async">
+      </button>
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/design-for-klean-up-krew-racing-lg.webp" aria-label="View larger: design for klean up krew racing">
+        <img src="../assets/img/merch-designs/design-for-klean-up-krew-racing-sm.webp" alt="design for klean up krew racing" width="720" height="720" loading="lazy" decoding="async">
+      </button>
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/design-for-sosmula-nyc-lg.webp" aria-label="View larger: design for sosmula nyc">
+        <img src="../assets/img/merch-designs/design-for-sosmula-nyc-sm.webp" alt="design for sosmula nyc" width="720" height="720" loading="lazy" decoding="async">
+      </button>
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/design-for-kamaara-villains-lg.webp" aria-label="View larger: design for kamaara villains">
+        <img src="../assets/img/merch-designs/design-for-kamaara-villains-sm.webp" alt="design for kamaara villains" width="720" height="720" loading="lazy" decoding="async">
+      </button>
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/design-for-armoury-dark-lg.webp" aria-label="View larger: design for armoury dark">
+        <img src="../assets/img/merch-designs/design-for-armoury-dark-sm.webp" alt="design for armoury dark" width="720" height="720" loading="lazy" decoding="async">
+      </button>
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/design-for-kamaara-lg.webp" aria-label="View larger: design for kamaara">
+        <img src="../assets/img/merch-designs/design-for-kamaara-sm.webp" alt="design for kamaara" width="720" height="720" loading="lazy" decoding="async">
+      </button>
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/design-for-kamaara-promise-lg.webp" aria-label="View larger: design for kamaara promise">
+        <img src="../assets/img/merch-designs/design-for-kamaara-promise-sm.webp" alt="design for kamaara promise" width="720" height="720" loading="lazy" decoding="async">
+      </button>
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/design-for-sosmula-lg.webp" aria-label="View larger: design for sosmula">
+        <img src="../assets/img/merch-designs/design-for-sosmula-sm.webp" alt="design for sosmula" width="720" height="720" loading="lazy" decoding="async">
+      </button>
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/design-for-sosmula-knigh-lg.webp" aria-label="View larger: design for sosmula knigh">
+        <img src="../assets/img/merch-designs/design-for-sosmula-knigh-sm.webp" alt="design for sosmula knigh" width="720" height="720" loading="lazy" decoding="async">
+      </button>
+      <button class="gal__item" type="button" data-full="../assets/img/merch-designs/design-for-sosmula-youth-t-lg.webp" aria-label="View larger: design for sosmula youth t">
+        <img src="../assets/img/merch-designs/design-for-sosmula-youth-t-sm.webp" alt="design for sosmula youth t" width="720" height="720" loading="lazy" decoding="async">
+      </button>
+      </div>
+    </section>
+
+  </article>
 </main>
 
-<script src="../assets/vendor/gsap.min.js"></script>
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/lightbox.js"></script>
+<dialog class="view" data-view aria-label="Image viewer">
+  <div class="view__bar lab">
+    <span class="num" data-view-count></span>
+    <span class="view__nav"><button type="button" data-view-prev>Previous</button><button type="button" data-view-next>Next</button><button type="button" data-view-close>Close</button></span>
+  </div>
+  <div class="view__stage"><img alt=""></div>
+</dialog>
+
+<footer class="foot wrap lab">
+  <p>&copy;&#65038; 2026 Will Holman</p>
+</footer>
+<script src="../assets/js/site.js" defer></script>
 </body>
 </html>
