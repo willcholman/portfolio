@@ -156,12 +156,6 @@ main { padding-top: var(--head); }
    The lines rise once on load: 0.55s, no overlay, nothing to wait for. */
 .hero { padding-top: clamp(40px, 11vh, 130px); padding-bottom: clamp(36px, 7vh, 80px); }
 
-.intro { max-width: 34em; font-size: clamp(1.2rem, 2.1vw, 1.75rem); line-height: 1.32; letter-spacing: -0.022em; animation: fade 0.5s both; }
-.intro h1 { font: inherit; letter-spacing: inherit; }
-.intro p { margin-top: 0.9em; }
-.intro a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; text-decoration-color: rgba(11, 11, 12, 0.35); transition: text-decoration-color 0.2s; }
-.intro a:hover, .intro a:focus-visible { text-decoration-color: currentColor; }
-
 .hero__title {
   font-weight: 400;
   font-size: clamp(2.6rem, 7.6vw, 7.6rem);
@@ -247,8 +241,9 @@ main { padding-top: var(--head); }
 /* ---------- About --------------------------------------------------------- */
 .about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gut); padding-top: clamp(20px, 4vh, 40px); }
 .about__img { width: 100%; background: var(--wash); }
-.about__text p { font-size: clamp(1.25rem, 2.3vw, 2.1rem); line-height: 1.16; letter-spacing: -0.035em; }
-.about__text p + p { margin-top: 0.75em; }
+.about__text h1, .about__text p { font-weight: 400; font-size: clamp(1.25rem, 2.3vw, 2.1rem); line-height: 1.16; letter-spacing: -0.035em; }
+.about__text > * + * { margin-top: 0.75em; }
+.hero .about { padding-top: 0; animation: fade 0.5s both; }
 
 .facts { margin-top: clamp(28px, 5vh, 56px); border-top: 1px solid var(--line); }
 .facts div { display: grid; grid-template-columns: minmax(92px, 1fr) minmax(0, 4fr); gap: 6px var(--gut); padding: 13px 0; border-bottom: 1px solid var(--line); }
