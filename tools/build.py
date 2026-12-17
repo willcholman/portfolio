@@ -32,7 +32,6 @@ e = html.escape
 # the visitor's browser. Without the variable set, the existing built page is kept.
 LOCKED = {"upper-deck": "UPPER_DECK_PASSWORD"}
 ARROW = '<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg>'
-CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'
 PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>'
 NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>'
 BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.5L3 6l2.5 2.5"/></svg>'
@@ -232,7 +231,7 @@ def head(title, desc, pre, preload_img=None, body_cls=""):
 
 
 def chrome(pre):
-    home = pre or "./"
+    home = f"{pre}home"
     projects = "".join(f'<a href="{pre}projects/{p["slug"]}">{e(p["title"])}</a>' for p in PROJECTS)
     social = "".join(f'<li><a class="lab" href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SOCIAL)
     return f'''<header class="top">
@@ -326,7 +325,7 @@ def build_home():
 </main>
 
 {foot(pre)}'''
-    write("index.html", head("Home", "Will Holman, a marketer in Southern California, currently in sports marketing at Upper Deck.", pre, body_cls="home") + body)
+    write("home.html", head("Home", "Will Holman, a marketer in Southern California, currently in sports marketing at Upper Deck.", pre, body_cls="home") + body)
 
 
 def build_project(i, p):
@@ -395,7 +394,7 @@ def build_project(i, p):
     body = f'''{chrome(pre)}
 <main id="main">
   <article class="proj wrap">
-    <a class="back" href="{pre}#work" aria-label="Back to all work">{BACK}</a>
+    <a class="back" href="{pre}home#work" aria-label="Back to all work">{BACK}</a>
     <h1 class="proj__title disp">{e(p["title"])}</h1>
 {inner}
   </article>
@@ -405,7 +404,6 @@ def build_project(i, p):
   <div class="view__stage">
     <div class="view__frame">
       <img alt="">
-      <button class="view__btn view__close" type="button" data-view-close aria-label="Close">{CLOSE}</button>
       <button class="view__btn view__prev" type="button" data-view-prev aria-label="Previous image">{PREV}</button>
       <button class="view__btn view__next" type="button" data-view-next aria-label="Next image">{NEXT}</button>
     </div>
@@ -452,7 +450,7 @@ def build_404():
   <section class="lost wrap">
     <p class="lab lab--mute">Page not found</p>
     <h1 class="disp">404</h1>
-    <p><a class="lab link" href="/">Back to the home page {ARROW}</a></p>
+    <p><a class="lab link" href="/home">Back to the home page {ARROW}</a></p>
   </section>
 </main>
 {foot(pre)}'''
@@ -472,5 +470,10 @@ if __name__ == "__main__":
     for i, p in enumerate(PROJECTS):
         build_project(i, p)
     build_404()
-    redirect("about.html", "./#about")
-    redirect("contact.html", "./#contact")
+    redirect("about.html", "home#about")
+    redirect("contact.html", "home#contact")
+    # The home page lives at /home; the bare domain forwards there, keeping any #section.
+    write("index.html", '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Will Holman</title>'
+          '<script>location.replace("home" + location.hash)</script>'
+          '<meta http-equiv="refresh" content="0; url=home"><link rel="canonical" href="home"></head>'
+          '<body><a href="home">Will Holman</a></body></html>\n')

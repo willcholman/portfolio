@@ -349,10 +349,9 @@ main { padding-top: var(--head); }
 .view__btn { position: absolute; display: grid; place-items: center; width: var(--btn); height: var(--btn); padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; transition: opacity 0.2s, transform 0.3s var(--ease); }
 .view__btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: square; }
 .view__btn:hover { opacity: 0.55; }
-.view__prev, .view__close { right: calc(100% + var(--off)); }
+.view__prev { right: calc(100% + var(--off)); }
 .view__next { left: calc(100% + var(--off)); }
 .view__prev, .view__next { top: 50%; margin-top: calc(var(--btn) / -2); }
-.view__close { top: 0; }
 .view__prev:hover { transform: translateX(-3px); }
 .view__next:hover { transform: translateX(3px); }
 
