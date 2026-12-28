@@ -13,9 +13,9 @@ Then open <http://localhost:8123>.
 ## Structure
 
 ```
-index.html              home: intro, career line, work index, about, contact
-projects/*.html         one page per collection
-about.html, contact.html, projects/sports-posters.html   redirects for old links
+home.html               home: intro, work index, contact (index.html forwards here)
+upperdeck.html, merch.html, ...   one page per project, at willcholman.com/<url>
+about.html, contact.html, projects/*.html   redirects for old links
 404.html
 
 assets/css/site.css     all styling

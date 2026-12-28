@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the whole site: index.html, projects/*.html, 404.html and redirects.
+"""Builds the whole site: home.html, one page per project, 404.html and redirects.
 
     python3 tools/build.py
 
@@ -38,10 +38,13 @@ NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></sv
 BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.5L3 6l2.5 2.5"/></svg>'
 
 # DRAFT marks copy that is waiting on real details from Will.
+# url is the page's address (willcholman.com/<url>); slug and old are addresses it
+# used to have under /projects/, which still forward to it. org, loc and facts
+# (extra rows: label, text, link or None) are optional; edge outlines pale artwork.
 PROJECTS = [
     dict(
-        slug="upper-deck", img="upper-deck", title="Upper Deck", kind="Sports marketing",
-        role="Sports marketing, contests, campaigns, partnerships, social", org="Upper Deck",
+        slug="upper-deck", url="upperdeck", img="upper-deck", title="Upper Deck", kind="Sports marketing",
+        role="Sports marketing, contests, campaigns, partnerships, social", org="Upper Deck", loc="Carlsbad, California",
         lede="Sports marketing for Upper Deck.",
         old=["sports-marketing"],
         did=[],
@@ -51,8 +54,23 @@ PROJECTS = [
         logos=[("img", "sports-marketing/logos/upper-deck.webp", "Upper Deck"), ("img", "sports-marketing/logos/nhl.webp", "NHL")],
     ),
     dict(
-        slug="the-design-group", img="social-media", title="The Design Group", kind="Digital marketing", old=["social-media"],
-        role="Digital marketing, graphic design, SEO", org="The Design Group",
+        slug="kanvas", url="kanvas", img="kanvas", title="Kanvas", kind="Startup",
+        role="Founder, designer, developer",
+        facts=[("Launching", "2027", None), ("Website", "kanvasfit.com", "https://kanvasfit.com")],
+        lede="My startup: a training log for martial artists.",
+        did=[],
+        lead=["app-store-martial-arts-lives-here", "app-store-train-with-your-team", "app-store-log-every-session", "app-store-keep-your-streak-alive", "app-store-find-your-gym", "app-store-share-every-session", "app-store-earn-it-on-the-mats", "app-store-your-art-your-kanvas",
+              "app-screen-feed", "app-screen-log-a-session", "app-screen-stats", "app-screen-profile", "app-screen-gym-page", "app-screen-session", "app-screen-share-to-story", "app-screen-choose-your-art",
+              "website-home", "website-feature-tour", "website-gym-map", "website-footer",
+              "brand-wordmark", "brand-k-mark", "brand-app-icon", "brand-app-icon-dark"],
+        groups=[("App Store", "app-store-"), ("The app", "app-screen-"), ("Website", "website-", "wide"), ("Brand", "brand-")],
+        edge=True,
+        peek="brand-app-icon",
+        logos=[("img", "kanvas/logos/kanvas.webp", "Kanvas")],
+    ),
+    dict(
+        slug="the-design-group", url="thedesigngroup", img="social-media", title="The Design Group", kind="Digital marketing", old=["social-media"],
+        role="Digital marketing, graphic design, SEO", org="The Design Group", loc="Charleston, South Carolina",
         lede="Social, blogs and SEO for 17+ agency clients.",
         did=[
             "Wrote and designed posts for client accounts, each to its own brand voice.",
@@ -63,8 +81,8 @@ PROJECTS = [
         logos=[("img", "social-media/logos/tdg.webp", "The Design Group")],
     ),
     dict(
-        slug="usc-esports", img="usc-esports", title="USC Esports", kind="Social media management",
-        role="Digital Marketing Manager", org="Gamecock Esports, University of South Carolina",
+        slug="usc-esports", url="uscesports", img="usc-esports", title="USC Esports", kind="Social media management",
+        role="Digital Marketing Manager", org="Gamecock Esports, University of South Carolina", loc="Columbia, South Carolina",
         lede="Social and graphics for USC’s esports program.",
         did=[
             "Planned and produced gameday, playoff and results content across Counter-Strike 2, Rocket League, Rainbow Six, Smash Bros. and PUBG.",
@@ -76,7 +94,7 @@ PROJECTS = [
         logos=[("img", "usc-esports/logos/gamecock-esports.webp", "Gamecock Esports"), ("img", "usc-esports/logos/usc.webp", "University of South Carolina")],
     ),
     dict(
-        slug="merch-designs", img="merch-designs", title="Merch", kind="Music · Retail · Own label", cut=True,
+        slug="merch-designs", url="merch", img="merch-designs", title="Merch", kind="Music · Retail · Own label", cut=True,
         role="Designer", org="Freelance",
         lede="100+ designs for artists and retailers.",
         did=[
@@ -90,7 +108,7 @@ PROJECTS = [
         logos=[("img", "merch-designs/logos/zumiez.webp", "Zumiez"), ("img", "merch-designs/logos/city-morgue.webp", "City Morgue"), ("img", "merch-designs/logos/atl.webp", "Atlantic Records"), ("img", "merch-designs/logos/republic-records.webp", "Republic Records")],
     ),
     dict(
-        slug="promotional-material", img="promotional-material", title="Campaigns", kind="Print · Out-of-home · Direct mail",
+        slug="promotional-material", url="campaigns", img="promotional-material", title="Campaigns", kind="Print · Out-of-home · Direct mail",
         role="Design, campaign development", org="University of South Carolina coursework",
         lede="Campaigns from my advertising classes.",
         did=[],
@@ -100,7 +118,7 @@ PROJECTS = [
         logos=[],
     ),
     dict(
-        slug="event-posters", img="sports-posters", title="Event Posters", kind="UFC · Self-initiated",
+        slug="event-posters", url="eventposters", img="sports-posters", title="Event Posters", kind="UFC · Self-initiated",
         role="Design", org="Self-initiated",
         lede="Fight posters. Self-initiated, not affiliated with the UFC.",
         did=[],
@@ -110,7 +128,7 @@ PROJECTS = [
         old=["sports-posters"],
     ),
     dict(
-        slug="tour-posters", img="tour-posters", title="Tour Posters", kind="Music",
+        slug="tour-posters", url="tourposters", img="tour-posters", title="Tour Posters", kind="Music",
         role="Design", org="Freelance and self-initiated",
         lede="Posters built around each artist’s world.",
         did=[],
@@ -125,6 +143,11 @@ MORE = {
     "upper-deck": [
         "Day to day, I coordinate social graphics with the social media and design teams to promote upcoming trading card releases and company news, and help launch the news and materials behind Upper Deck’s presence at trade shows and expos.",
         "I’ve also produced 30+ 5x7 promo cards for autograph signings, collaborating with NHL teams across North America, and ran My MVP, a fan contest that named a top fan for every NHL team, then brought in 5,000+ fan votes to crown the Ultimate MVP.",
+    ],
+    "kanvas": [
+        "Kanvas is my own company, and I run all of it: the product, the design, the code, the brand and the marketing.",
+        "The app lets martial artists log every session, follow their teammates, watch their progress and find their gym, with 11,000+ gyms listed across the US. I designed the screens and built it for iPhone and Android.",
+        "I also created everything around it, from the logo, app icon and brand guide to the App Store artwork and the website.",
     ],
     "the-design-group": [
         "At The Design Group in Charleston, I handled digital marketing for 17+ client brands: monthly content calendars, platform-specific copy, designed and scheduled posts, blogs and SEO.",
@@ -167,7 +190,7 @@ def gallery(p):
 
 
 # Wordmarks that read small next to the others get a little more height.
-BIG = {"usc-esports/logos/usc.webp"}
+BIG = {"usc-esports/logos/usc.webp", "kanvas/logos/kanvas.webp"}
 
 
 def marks(logos):
@@ -260,7 +283,7 @@ def build_home():
             thumb = f'<img class="index__thumb" src="{src}" alt="" loading="lazy" decoding="async" width="64" height="64">'
         else:
             thumb = '<span class="index__thumb index__thumb--blank" aria-hidden="true"></span>'
-        rows.append(f'''      <a class="index__row" href="projects/{p["slug"]}">
+        rows.append(f'''      <a class="index__row" href="{p["url"]}">
         <span class="index__title disp">{e(p["title"])}</span>
         {marks(p["logos"])}
         {thumb}
@@ -304,7 +327,11 @@ def build_home():
 
 
 def build_project(i, p):
-    pre = "../"
+    pre = ""
+    for old in [p["slug"]] + p.get("old", []):
+        if old == p["url"]:
+            continue  # newer than the short addresses, so it never lived under /projects/
+        redirect(f"projects/{old}.html", f'../{p["url"]}')
     g = gallery(p)
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
     figs = "\n".join(
@@ -330,7 +357,7 @@ def build_project(i, p):
 ''' if g else ""
     if p.get("groups"):
         gal = ""
-        for label, prefix in p["groups"]:
+        for label, prefix, *wide in p["groups"]:
             items = "\n".join(
                 f'''      <button class="gal__item" type="button" data-full="{pre}assets/img/{p["img"]}/{n}-lg.webp" aria-label="View larger: {e(alt)}">
         <img src="{pre}assets/img/{p["img"]}/{n}-sm.webp" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">
@@ -338,11 +365,20 @@ def build_project(i, p):
             gal += f'''
     <section class="block block--group">
       <div class="block__head"><h2 class="lab">{e(label)}</h2></div>
-      <div class="gal">
+      <div class="gal{" gal--edge" if p.get("edge") else ""}{" gal--wide" if wide else ""}">
 {items}
       </div>
     </section>
 '''
+    facts = [("Role", p["role"], None)]
+    if p.get("org"):
+        facts.append(("With", p["org"], None))
+    if p.get("loc"):
+        facts.append(("Location", p["loc"], None))
+    facts += p.get("facts", [])
+    rows = "\n".join(
+        f'          <div><dt class="lab">{e(label)}</dt><dd>' + (f'<a class="link" href="{u}" target="_blank" rel="noopener">{e(t)} {ARROW}</a>' if u else e(t)) + "</dd></div>"
+        for label, t, u in facts)
     inner = f'''    <div class="proj__grid">
       <div>
         <p class="proj__lede">{e(p["lede"])}</p>
@@ -350,8 +386,7 @@ def build_project(i, p):
       </div>
       <div class="proj__side">
         <dl class="facts" style="margin-top:0">
-          <div><dt class="lab">Role</dt><dd>{e(p["role"])}</dd></div>
-          <div><dt class="lab">With</dt><dd>{e(p["org"])}</dd></div>
+{rows}
         </dl>
         {logo_row(p["logos"], pre)}
       </div>
@@ -361,9 +396,7 @@ def build_project(i, p):
     if p["slug"] in LOCKED:
         pw = os.environ.get(LOCKED[p["slug"]])
         if not pw:
-            print(f'  projects/{p["slug"]}.html  kept (set {LOCKED[p["slug"]]} to rebuild it)')
-            for old in p.get("old", []):
-                redirect(f"projects/{old}.html", p["slug"])
+            print(f'  {p["url"]}.html  kept (set {LOCKED[p["slug"]]} to rebuild it)')
             return
         inner = locked(inner, pw)
     body = f'''{chrome(pre)}
@@ -389,9 +422,7 @@ def build_project(i, p):
     page = head(p["title"], desc, pre) + body
     if p["slug"] in LOCKED:
         page = page.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"', 1)
-    write(f'projects/{p["slug"]}.html', page)
-    for old in p.get("old", []):
-        redirect(f"projects/{old}.html", p["slug"])
+    write(f'{p["url"]}.html', page)
 
 
 def locked(inner, pw):
