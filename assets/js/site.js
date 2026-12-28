@@ -1,36 +1,9 @@
 /* site.js — everything interactive on the site, no libraries. */
 (function () {
   "use strict";
-  var doc = document, root = doc.documentElement;
+  var doc = document;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function all(sel, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(sel)); }
-
-  /* ---- Menu screen ---- */
-  var btn = doc.querySelector("[data-menu-btn]"), menu = doc.querySelector("[data-menu]");
-  function setMenu(open) {
-    root.classList.toggle("menu-open", open);
-    btn.setAttribute("aria-expanded", String(open));
-    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    if (menu) menu.inert = !open;
-  }
-  if (btn && menu) {
-    setMenu(false);
-    btn.addEventListener("click", function () { setMenu(!root.classList.contains("menu-open")); });
-    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-    doc.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
-    // a page restored from the back/forward cache must not come back with the menu open
-    addEventListener("pageshow", function (e) { if (e.persisted) setMenu(false); });
-  }
-
-  /* ---- Home: show the header name once the big name scrolls away ---- */
-  var bigName = doc.querySelector("[data-name]");
-  if (bigName && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) {
-      doc.body.classList.toggle("name-off", !es[0].isIntersecting);
-    }, { rootMargin: "-56px 0px 0px 0px" }).observe(bigName);
-  } else if (doc.body.classList.contains("home")) {
-    doc.body.classList.add("name-off");
-  }
 
   /* ---- Pacific-time clock ---- */
   var clocks = all("[data-clock]");
@@ -98,7 +71,7 @@
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var id = a.getAttribute("href").split("#")[1];
     e.preventDefault();
-    if (onHome) { setMenu(false); jump(id, true); return; }
+    if (onHome) { jump(id, true); return; }
     try { sessionStorage.setItem("goto", id); } catch (x) {}
     location.href = a.getAttribute("href").split("#")[0];
   });
