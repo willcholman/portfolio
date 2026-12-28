@@ -40,7 +40,8 @@ BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.75 6h-5.5M5.5 3.
 # DRAFT marks copy that is waiting on real details from Will.
 # url is the page's address (willcholman.com/<url>); slug and old are addresses it
 # used to have under /projects/, which still forward to it. org, loc and facts
-# (extra rows: label, text, link or None) are optional; edge outlines pale artwork.
+# (extra rows: label, text, link or None) are optional; edge outlines pale artwork, five fits
+# five images to a row instead of four.
 PROJECTS = [
     dict(
         slug="upper-deck", url="upperdeck", img="upper-deck", title="Upper Deck", kind="Sports marketing",
@@ -59,12 +60,11 @@ PROJECTS = [
         facts=[("Launching", "2027", None), ("Website", "kanvasfit.com", "https://kanvasfit.com")],
         lede="My startup: a training log for martial artists.",
         did=[],
-        lead=["app-store-martial-arts-lives-here", "app-store-train-with-your-team", "app-store-log-every-session", "app-store-keep-your-streak-alive", "app-store-find-your-gym", "app-store-share-every-session", "app-store-earn-it-on-the-mats", "app-store-your-art-your-kanvas",
-              "app-screen-feed", "app-screen-log-a-session", "app-screen-stats", "app-screen-profile", "app-screen-gym-page", "app-screen-session", "app-screen-share-to-story", "app-screen-choose-your-art",
-              "website-home", "website-feature-tour", "website-gym-map", "website-footer",
-              "brand-wordmark", "brand-k-mark", "brand-app-icon", "brand-app-icon-dark"],
-        groups=[("App Store", "app-store-"), ("The app", "app-screen-"), ("Website", "website-", "wide"), ("Brand", "brand-")],
-        edge=True,
+        lead=["brand-wordmark", "brand-k-mark", "brand-app-icon", "brand-app-icon-dark",
+              "app-store-martial-arts-lives-here", "app-store-train-with-your-team", "app-store-log-every-session", "app-store-keep-your-streak-alive", "app-store-find-your-gym", "app-store-share-every-session", "app-store-earn-it-on-the-mats", "app-store-your-art-your-kanvas",
+              "website-home", "website-feature-tour", "website-gym-map", "website-footer"],
+        groups=[("Brand", "brand-"), ("App Store", "app-store-"), ("Website", "website-")],
+        edge=True, five=True,
         peek="brand-app-icon",
         logos=[("img", "kanvas/logos/kanvas.webp", "Kanvas")],
     ),
@@ -145,9 +145,9 @@ MORE = {
         "I’ve also produced 30+ 5x7 promo cards for autograph signings, collaborating with NHL teams across North America, and ran My MVP, a fan contest that named a top fan for every NHL team, then brought in 5,000+ fan votes to crown the Ultimate MVP.",
     ],
     "kanvas": [
-        "Kanvas is my own company, and I run all of it: the product, the design, the code, the brand and the marketing.",
-        "The app lets martial artists log every session, follow their teammates, watch their progress and find their gym, with 11,000+ gyms listed across the US. I designed the screens and built it for iPhone and Android.",
-        "I also created everything around it, from the logo, app icon and brand guide to the App Store artwork and the website.",
+        "Like many great ideas, Kanvas started with a need. My friends and I were looking for an app to track our martial arts training, and when we couldn’t find the right one, I knew I had to create it myself.",
+        "Kanvas gives martial artists one place to log every session, follow their teammates, watch their progress and find their gym, with 11,000+ gyms listed across the US.",
+        "It’s a one-person startup, so the design, the code, the brand and the marketing all come from the same desk.",
     ],
     "the-design-group": [
         "At The Design Group in Charleston, I handled digital marketing for 17+ client brands: monthly content calendars, platform-specific copy, designed and scheduled posts, blogs and SEO.",
@@ -297,7 +297,7 @@ def build_home():
     <div class="about">
       <img class="about__img" src="assets/img/about/portrait.webp" alt="Portrait of Will Holman" width="1200" height="900" fetchpriority="high" decoding="async">
       <div class="about__text">
-        <h1><span class="sr">Will Holman. </span>Hi, I’m a 23-year-old marketer in Southern California, currently in sports marketing at Upper Deck. I graduated from the University of South Carolina in advertising and marketing, and I love turning loose ideas into work that feels clean, intentional and true to the brand.</h1>
+        <h1><span class="sr">Will Holman. </span>Hi, I’m a 23-year-old marketer in Southern California, currently in sports marketing at Upper Deck. I’m also the founder of Kanvas, a training app for martial artists. I graduated from the University of South Carolina in advertising and marketing, and I love turning loose ideas into work that feels clean, intentional and true to the brand.</h1>
         <p>Outside of work I’m an avid hiker, runner and mixed martial arts fan, which is where a lot of my sports work comes from.</p>
       </div>
     </div>
@@ -357,7 +357,7 @@ def build_project(i, p):
 ''' if g else ""
     if p.get("groups"):
         gal = ""
-        for label, prefix, *wide in p["groups"]:
+        for label, prefix in p["groups"]:
             items = "\n".join(
                 f'''      <button class="gal__item" type="button" data-full="{pre}assets/img/{p["img"]}/{n}-lg.webp" aria-label="View larger: {e(alt)}">
         <img src="{pre}assets/img/{p["img"]}/{n}-sm.webp" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">
@@ -365,7 +365,7 @@ def build_project(i, p):
             gal += f'''
     <section class="block block--group">
       <div class="block__head"><h2 class="lab">{e(label)}</h2></div>
-      <div class="gal{" gal--edge" if p.get("edge") else ""}{" gal--wide" if wide else ""}">
+      <div class="gal{" gal--edge" if p.get("edge") else ""}{" gal--five" if p.get("five") else ""}">
 {items}
       </div>
     </section>
