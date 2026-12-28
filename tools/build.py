@@ -26,11 +26,12 @@ SOCIAL = [
 ]
 e = html.escape
 
-# Pages behind a password. The password is never stored here: it comes from the
+# Pages behind a password, as {"slug": "ENV_VAR"}. None right now.
+# The password is never stored here: it comes from the
 # environment at build time (e.g. UPPER_DECK_PASSWORD=... python3 tools/build.py).
 # The page's content is encrypted with it (PBKDF2 + AES-GCM) and only decrypted in
 # the visitor's browser. Without the variable set, the existing built page is kept.
-LOCKED = {"upper-deck": "UPPER_DECK_PASSWORD"}
+LOCKED = {}
 ARROW = '<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.25 8.75l5.5-5.5M4 3.25h4.75V8"/></svg>'
 PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>'
 NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>'
@@ -231,36 +232,11 @@ def head(title, desc, pre, preload_img=None, body_cls=""):
 
 
 def chrome(pre):
-    home = f"{pre}home"
-    projects = "".join(f'<a href="{pre}projects/{p["slug"]}">{e(p["title"])}</a>' for p in PROJECTS)
-    social = "".join(f'<li><a class="icon" href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[n]}"/></svg></a></li>' for n, u in SOCIAL)
+    """Slim bar on project pages and the 404. The home page has no bar."""
     return f'''<header class="top">
-  <div class="top__left">
-    <a class="mark" href="{home}" aria-label="Will Holman, home">Will <b>Holman</b></a>
-    <time class="clock lab num" data-clock></time>
-  </div>
-  <button class="menu-btn lab" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Open menu">
-    <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
-  </button>
+  <a class="mark" href="{pre}home" aria-label="Will Holman, home">Will <b>Holman</b></a>
+  <time class="clock lab num" data-clock></time>
 </header>
-
-<nav class="menu" id="menu" data-menu aria-label="Site">
-  <div class="menu__body">
-    <ul class="menu__main disp">
-      <li><a href="{home}#work">Work</a></li>
-      <li><a href="{home}#about">About</a></li>
-      <li><a href="{home}#contact">Contact</a></li>
-    </ul>
-    <div class="menu__side">
-      <p class="lab lab--mute">Projects</p>
-      {projects}
-    </div>
-  </div>
-  <div class="menu__foot">
-    <ul><li><a class="lab" href="mailto:{EMAIL}" data-copy="{EMAIL}">{EMAIL}</a></li>{social}</ul>
-    <time class="clock lab num" data-clock></time>
-  </div>
-</nav>
 '''
 
 
@@ -290,12 +266,11 @@ def build_home():
         {thumb}
       </a>''')
     social = "".join(f'<li><a class="icon" href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[n]}"/></svg></a></li>' for n, u in SOCIAL)
-    body = f'''{chrome(pre)}
-<main id="main">
+    body = f'''<main id="main">
 
   <div class="split wrap">
   <section class="hero" id="about" aria-label="About">
-    <p class="name disp" data-name aria-hidden="true">Will <b>Holman</b></p>
+    <p class="name disp" aria-hidden="true">Will <b>Holman</b></p>
     <div class="about">
       <img class="about__img" src="assets/img/about/portrait.webp" alt="Portrait of Will Holman" width="1200" height="900" fetchpriority="high" decoding="async">
       <div class="about__text">

@@ -67,8 +67,8 @@ body {
 .num { font-variant-numeric: tabular-nums; }
 
 .wrap { padding-inline: var(--gut); max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; }
-/* Fixed, full-width bars line their content up with .wrap. */
-.top, .menu { --edge: max(var(--gut), calc((100% - var(--max)) / 2)); }
+/* The fixed, full-width bar lines its content up with .wrap. */
+.top { --edge: max(var(--gut), calc((100% - var(--max)) / 2)); }
 
 .skip {
   position: absolute; left: 8px; top: 8px; z-index: 300;
@@ -85,15 +85,8 @@ body {
   padding-inline: var(--edge);
   background: var(--paper);
 }
-.top__left { display: flex; align-items: baseline; gap: clamp(14px, calc(2 * var(--u)), 28px); min-width: 0; }
-
 .mark { font-size: 17px; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
 .mark b { font-weight: 700; }
-/* Home: the big name sits at the top of the page; the header mark rises
-   into place only once that name has scrolled away. */
-.top__left { transition: opacity 0.3s var(--ease), transform 0.4s var(--ease); }
-.home:not(.name-off) .top__left { opacity: 0; transform: translateY(70%); pointer-events: none; }
-.menu-open .home .top__left { opacity: 1; transform: none; pointer-events: auto; }
 .name { font-size: clamp(2.9rem, calc(9 * var(--u)), 8.6rem); font-weight: 400; line-height: 0.9; letter-spacing: -0.055em; margin-bottom: clamp(26px, 5vh, 56px); animation: fade 0.5s both; }
 .name b { font-weight: 700; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -102,71 +95,10 @@ body {
 .clock:empty { display: none; }
 @media (max-width: 560px) { .top .clock { display: none; } }
 
-.menu-btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  height: 44px; min-width: 44px; justify-content: flex-end; padding: 0 2px; margin-right: -2px;
-}
-.menu-btn__bars { display: grid; gap: 4px; width: 22px; }
-.menu-btn__bars i { display: block; height: 2px; background: currentColor; transition: transform 0.3s var(--ease); transform-origin: center; }
-.menu-open .menu-btn__bars i:first-child { transform: translateY(3px) rotate(45deg); }
-.menu-open .menu-btn__bars i:last-child  { transform: translateY(-3px) rotate(-45deg); }
-
-/* ---------- Menu screen ---------------------------------------------------
-   The one inverted surface on the site. It wipes down from the header. */
-.menu {
-  position: fixed; inset: 0; z-index: 90;
-  display: grid; grid-template-rows: 1fr auto;
-  padding: calc(var(--head) + 12px) var(--edge) clamp(18px, 3vh, 32px);
-  background: var(--ink); color: var(--paper);
-  clip-path: inset(0 0 100% 0);
-  visibility: hidden;
-  transition: clip-path 0.42s var(--ease), visibility 0s linear 0.42s;
-  overflow-y: auto;
-}
-.menu-open .menu { clip-path: inset(0); visibility: visible; transition: clip-path 0.42s var(--ease), visibility 0s; }
-.menu-open .top { background: transparent; color: var(--paper); }
-.menu-open .top .clock { color: inherit; opacity: 0.6; }
-.menu-open { overflow: hidden; }
-
-.menu__body {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end; gap: var(--gut);
-  padding-bottom: clamp(18px, 4vh, 44px);
-}
-.menu__main a {
-  display: block; width: fit-content;
-  font-size: clamp(3.6rem, calc(13 * var(--u)), 11rem);
-  opacity: 0; transform: translateY(0.25em);
-  transition: opacity 0.3s, transform 0.5s var(--ease);
-}
-.menu-open .menu__main a { opacity: 1; transform: none; }
-.menu-open .menu__main li:nth-child(2) a { transition-delay: 0.05s; }
-.menu-open .menu__main li:nth-child(3) a { transition-delay: 0.1s; }
-.menu__main:hover a { opacity: 0.32; }
-.menu__main a:hover, .menu__main a:focus-visible { opacity: 1; }
-
-.menu__side { display: grid; gap: 9px; padding-bottom: calc(0.9 * var(--u)); text-align: right; }
-.menu__side .lab--mute { color: rgba(255, 255, 255, 0.5); margin-bottom: 4px; }
-.menu__side a { font-size: 15px; letter-spacing: -0.02em; opacity: 0.86; }
-.menu__side a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
-
-.menu__foot {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px;
-  padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.22);
-}
-.menu__foot ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
-.menu__foot .icon { color: inherit; }
-.menu__foot .icon:hover { text-decoration: none; }
-.menu__foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.menu__foot .clock { color: rgba(255, 255, 255, 0.6); }
-
-@media (max-width: 700px) {
-  .menu__body { grid-template-columns: 1fr; align-items: end; }
-  .menu__side { text-align: left; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
-  .menu__side .lab { grid-column: 1 / -1; }
-}
-
 main { padding-top: var(--head); }
+/* Home has no bar, so nothing to clear. */
+.home main { padding-top: 0; }
+html:has(.home) { scroll-padding-top: 0; }
 
 /* ---------- Hero ----------------------------------------------------------
    The lines rise once on load: 0.55s, no overlay, nothing to wait for. */
@@ -387,13 +319,17 @@ main { padding-top: var(--head); }
 
 /* ---------- Home: intro on the left, work on the right -------------------- */
 @media (min-width: 1000px) {
+  /* Intro, work, contact and footer share exactly one screen. */
+  .home { display: flex; flex-direction: column; min-height: 100svh; }
+  .home main { flex: 1; display: grid; }
+  .home .wrap { width: 100%; }
+
   .split {
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     grid-template-areas: "about work" "contact work";
     grid-template-rows: auto 1fr;
     column-gap: clamp(40px, calc(5 * var(--u)), 96px);
-    min-height: calc(100svh - var(--head));
     padding-top: clamp(20px, 4vh, 48px);
     padding-bottom: clamp(24px, 4vh, 48px);
   }

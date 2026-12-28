@@ -19,7 +19,7 @@ about.html, contact.html, projects/sports-posters.html   redirects for old links
 404.html
 
 assets/css/site.css     all styling
-assets/js/site.js       menu, clock, logo slot, index preview, image viewer
+assets/js/site.js       clock, logo slot, index preview, image viewer
 assets/img/             artwork as WebP, two sizes each
 
 tools/build.py          generates every HTML file; all copy lives here
@@ -38,9 +38,10 @@ page. Search for it before publishing.
 
 ### Password-protected pages
 
-Pages listed in `LOCKED` in `build.py` (currently Upper Deck) are encrypted at
-build time and unlocked in the visitor's browser. The password is never saved
-in the repo; pass it when building:
+No page is locked right now. To lock one, add it to `LOCKED` in `build.py`, for
+example `LOCKED = {"upper-deck": "UPPER_DECK_PASSWORD"}`. Listed pages are
+encrypted at build time and unlocked in the visitor's browser. The password is
+never saved in the repo; pass it when building:
 
     UPPER_DECK_PASSWORD=... python3 tools/build.py
 
