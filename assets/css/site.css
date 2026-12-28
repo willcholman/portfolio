@@ -264,10 +264,14 @@ html:has(.home) { scroll-padding-top: 0; }
 
 /* Rows of four, filled left to right: a short last row sits flush left. */
 .gal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, calc(1.4 * var(--u)), 20px); align-items: start; margin-top: clamp(18px, 3vh, 30px); }
+/* Landscape captures: two to a row so they stay readable. */
+.gal--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .gal { grid-template-columns: 1fr; } }
 .gal__item { display: block; width: 100%; cursor: zoom-in; background: var(--wash); }
 .gal--cut .gal__item { background: #ededea; }
+/* Pale artwork gets a hairline so it doesn't dissolve into the page. */
+.gal--edge .gal__item { box-shadow: 0 0 0 1px var(--line); }
 .gal__item img { width: 100%; transition: opacity 0.2s; }
 .gal__item:hover img { opacity: 0.86; }
 
